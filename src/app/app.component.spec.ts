@@ -41,7 +41,7 @@ describe('AppComponent, LobbyComponent, TableComponent & Modals', () => {
     }
   });
 
-  it('switches header languages, opens bottom-action rulebook modal, and exercises Lobby + 3P/4P Table + Settlement UI', async () => {
+  it('switches header languages, opens bottom-action rulebook modal, and exercises Lobby waiting room', async () => {
     const router = TestBed.inject(Router);
     const session = TestBed.inject(MahjongSessionService);
     const shellUi = TestBed.inject(ShellUiService);
@@ -116,7 +116,7 @@ describe('AppComponent, LobbyComponent, TableComponent & Modals', () => {
     appFixture.detectChanges();
     expect(session.showRulebook()).toBe(false);
 
-    // Exercise LobbyComponent methods (selectMode, minFan clamping, createOnlineRoom, checkbox toggles, startSolo)
+    // Exercise LobbyComponent methods (selectMode, minFan clamping, createOnlineRoom, checkbox toggles)
     const modeCards = rootEl.querySelectorAll('.mode-card');
     expect(modeCards.length).toBe(2);
     (modeCards.item(1) as HTMLElement).click();
@@ -152,6 +152,19 @@ describe('AppComponent, LobbyComponent, TableComponent & Modals', () => {
     session.leaveSession();
     await appFixture.whenStable();
     appFixture.detectChanges();
+    expect(session.snapshot()).toBeNull();
+  });
+
+  it('exercises 4P/3P Mahjong Table claim actions, manual tile selection, penalty banner, and Settlement UI', async () => {
+    const router = TestBed.inject(Router);
+    const session = TestBed.inject(MahjongSessionService);
+    const translate = TestBed.inject(TranslateService);
+    translate.use('zh');
+
+    const appFixture = TestBed.createComponent(AppComponent);
+    await router.navigateByUrl('/lobby');
+    appFixture.detectChanges();
+    const rootEl = appFixture.nativeElement as HTMLElement;
 
     // Start 4P Solo via Lobby button and exercise TableComponent 4P top seat + discard click + claim bar + tenpai bar
     const refreshedModeCards = rootEl.querySelectorAll('.mode-card');

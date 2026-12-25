@@ -45,7 +45,10 @@
     "BGM_OFF": "音乐关",
     "SOUND_ON": "音效开",
     "SOUND_OFF": "静音",
-    "LEAVE_ROOM": "退出房间"
+    "LEAVE_ROOM": "退出房间",
+    "ALL_GAMES": "游戏大厅",
+    "EXIT_MATCH": "退出对局",
+    "LEAVE_ROOM_SHORT": "退出房间"
   },
   "HUB": {
     "BADGE": "免后端 · P2P 联机与战术 AI",
@@ -108,6 +111,9 @@
     "BK_FEAT_2": "ICE 汽油车（备用油箱冲刺）对决 EV 电动车（瞬时扭矩、下坡动能回收、DC 快充博弈）",
     "BK_FEAT_3": "全员同时暗扣出牌、由前向后战术超车、尾流弹射与 B* 房号 P2P 联机",
     "ENTER_BK": "驶上南北大道",
+    "STAGE_3D_BADGE": "3D 互动展台",
+    "STAGE_3D_HINT": "拖拽旋转 · 点击轻转",
+    "PREFIX_HINT": "房号前缀：M* 麻将 · P* 大富翁 · A* 阿瓦隆 · D* 瘟疫危机 · B* 回乡大作战",
     "DEV_NOTICE": "游戏正在筹备开发中，即将于后续版本推出！"
   },
   "LOBBY": {

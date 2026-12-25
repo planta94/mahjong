@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ShellUiService } from '../../../../core/services/shell-ui.service';
 import { TranslatePipe } from '../../../../shared/pipes/translate.pipe';
+import { Avalon3dBoardComponent } from '../avalon-3d-board/avalon-3d-board.component';
 import {
   getQuestTeamSize,
   getRequiredFails,
@@ -21,7 +22,7 @@ import { AvalonSessionService } from '../../services/avalon-session.service';
 @Component({
   selector: 'app-avalon-table',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, Avalon3dBoardComponent],
   templateUrl: './avalon-table.component.html',
   styleUrl: './avalon-table.component.scss',
 })
@@ -36,6 +37,8 @@ export class AvalonTableComponent implements OnInit {
   readonly selectedLadyTarget = signal<number | null>(null);
   readonly selectedAssassinTarget = signal<number | null>(null);
   readonly showHistoryModal = signal<boolean>(false);
+  readonly board3dMode = signal<boolean>(true);
+  readonly board3dReady = signal<boolean>(false);
 
   readonly currentView = computed(() => this.session.currentView());
   readonly mySeat = computed(() => this.session.mySeat());
@@ -44,6 +47,31 @@ export class AvalonTableComponent implements OnInit {
     const role = this.currentView()?.myRole;
     return role ? ROLE_METADATA.get(role) ?? null : null;
   });
+
+  readonly questStatesList = computed<readonly string[]>(() =>
+    [1, 2, 3, 4, 5].map((qNum) => this.getQuestStatus(qNum))
+  );
+
+  toggleBoard3dMode(): void {
+    this.board3dMode.set(!this.board3dMode());
+  }
+
+  onBoard3dReady(ready: boolean): void {
+    this.board3dReady.set(ready);
+  }
+
+  getKnightRingStyle(index: number, total: number): Record<string, string> {
+    const safeTotal = Math.max(1, total);
+    // Start viewer/seat 0 at bottom (90 deg) and arrange clockwise around the Round Table
+    const angleRad = Math.PI / 2 + (index / safeTotal) * Math.PI * 2;
+    const radiusPct = safeTotal >= 9 ? 41 : 39;
+    const xPct = 50 + Math.cos(angleRad) * radiusPct;
+    const yPct = 50 + Math.sin(angleRad) * radiusPct;
+    return {
+      '--ring-x': `${xPct.toFixed(2)}%`,
+      '--ring-y': `${yPct.toFixed(2)}%`,
+    };
+  }
 
   ngOnInit(): void {
     this.shellUi.setActiveGame('avalon');

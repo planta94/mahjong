@@ -45,7 +45,10 @@
     "BGM_OFF": "BGM Off",
     "SOUND_ON": "Sound On",
     "SOUND_OFF": "Muted",
-    "LEAVE_ROOM": "Leave Table"
+    "LEAVE_ROOM": "Leave Table",
+    "ALL_GAMES": "All Games",
+    "EXIT_MATCH": "Exit Match",
+    "LEAVE_ROOM_SHORT": "Leave Room"
   },
   "HUB": {
     "BADGE": "Serverless P2P & Tactical AI",
@@ -108,6 +111,9 @@
     "BK_FEAT_2": "ICE (Reserve Fuel Dump) vs EV (Instant Torque, Kinetic Regen & DC Fast Charge gamble)",
     "BK_FEAT_3": "Simultaneous card planning, front-to-back tactical overtaking, Slipstream & B* P2P rooms",
     "ENTER_BK": "Hit the Highway",
+    "STAGE_3D_BADGE": "3D Interactive Stage",
+    "STAGE_3D_HINT": "Drag to orbit · Tap to spin",
+    "PREFIX_HINT": "Codes: M* Mahjong · P* Monopoly · A* Avalon · D* Pandemic · B* Balik Kampung",
     "DEV_NOTICE": "Game is currently in active development and launching in the next milestone!"
   },
   "LOBBY": {

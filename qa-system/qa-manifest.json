@@ -409,8 +409,8 @@
       "isInlineTemplate": false,
       "specStatus": "TRIAGED",
       "specMetrics": {
-        "tests": 2,
-        "meaningfulAssertions": 52,
+        "tests": 3,
+        "meaningfulAssertions": 53,
         "trivialAssertions": 0,
         "scaffoldMarker": false
       },
@@ -437,6 +437,61 @@
       },
       "ambiguitiesOrSuspectedBugs": [],
       "lastContentHash": "59e442064a3c"
+    },
+    "avalon-3d-board": {
+      "filePath": "src/app/games/avalon/components/avalon-3d-board/avalon-3d-board.component.ts",
+      "templatePath": "[inline]",
+      "specPath": "src/app/games/avalon/components/avalon-3d-board/avalon-3d-board.component.spec.ts",
+      "selector": "app-avalon-3d-board",
+      "className": "Avalon3dBoardComponent",
+      "importedTypes": [
+        "CommonModule"
+      ],
+      "isStandalone": true,
+      "isInlineTemplate": true,
+      "specStatus": "TRIAGED",
+      "specMetrics": {
+        "tests": 3,
+        "meaningfulAssertions": 15,
+        "trivialAssertions": 0,
+        "scaffoldMarker": false
+      },
+      "detectedFeatures": {
+        "inputs": [
+          "view",
+          "selectedSeats",
+          "questStates"
+        ],
+        "outputs": [
+          "seatClicked",
+          "readyChange"
+        ],
+        "models": [],
+        "templateBranches": 1,
+        "interactiveEvents": [
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "pointercancel",
+          "pointerleave",
+          "wheel",
+          "click"
+        ],
+        "reactiveForms": [],
+        "i18nKeys": [],
+        "rbacDirectives": [],
+        "rxJsSubscriptions": 0
+      },
+      "dimensionsVerified": {
+        "functionalAndEdgeCases": false,
+        "errorAndDegradedStates": false,
+        "rbac": true,
+        "a11y": false,
+        "i18n": true,
+        "memoryLeakUnsubscribe": true
+      },
+      "ambiguitiesOrSuspectedBugs": [],
+      "lastContentHash": "96842327e6b5"
     },
     "avalon-lobby": {
       "filePath": "src/app/games/avalon/components/avalon-lobby/avalon-lobby.component.ts",
@@ -517,7 +572,8 @@
       "importedTypes": [
         "CommonModule",
         "FormsModule",
-        "TranslatePipe"
+        "TranslatePipe",
+        "Avalon3dBoardComponent"
       ],
       "isStandalone": true,
       "isInlineTemplate": false,
@@ -532,10 +588,12 @@
         "inputs": [],
         "outputs": [],
         "models": [],
-        "templateBranches": 52,
+        "templateBranches": 55,
         "interactiveEvents": [
-          "qNum",
           "click",
+          "readyChange",
+          "seatClicked",
+          "qNum",
           "pointerdown",
           "pointerup",
           "pointerleave",
@@ -543,6 +601,23 @@
         ],
         "reactiveForms": [],
         "i18nKeys": [
+          "AVALON.UI.ROUND_TABLE_TITLE",
+          "AVALON.TABLE.LEADER",
+          "AVALON.UI.LEADER_TIP",
+          "AVALON.TABLE.PROPOSE_TEAM_BTN",
+          "AVALON.UI.NOMINATED_TEAM",
+          "AVALON.UI.CAST_OPEN_VOTE_TIP",
+          "AVALON.TABLE.APPROVE",
+          "AVALON.TABLE.REJECT",
+          "AVALON.UI.VOTE_REGISTERED_WAIT",
+          "AVALON.UI.CHOSEN_FOR_QUEST_TIP",
+          "AVALON.UI.CAST_QUEST_CARD_BTN",
+          "AVALON.UI.QUEST_CARD_SUBMITTED_WAIT",
+          "AVALON.UI.QUEST_UNDERWAY_WAIT",
+          "AVALON.UI.LADY_HOLDER_TIP",
+          "AVALON.TABLE.LADY_INVESTIGATE",
+          "AVALON.UI.ASSASSIN_TURN_TIP",
+          "AVALON.TABLE.ASSASSINATE_BTN",
           "AVALON.NAME",
           "AVALON.TABLE.QUEST_TITLE",
           "AVALON.UI.QUEST_SHORT",
@@ -561,23 +636,6 @@
           "AVALON.TABLE.LADY_RESULT_GOOD",
           "AVALON.TABLE.LADY_RESULT_EVIL",
           "AVALON.UI.HOLD_TO_PEEK_HINT",
-          "AVALON.UI.ROUND_TABLE_TITLE",
-          "AVALON.TABLE.LEADER",
-          "AVALON.UI.LEADER_TIP",
-          "AVALON.TABLE.PROPOSE_TEAM_BTN",
-          "AVALON.UI.NOMINATED_TEAM",
-          "AVALON.UI.CAST_OPEN_VOTE_TIP",
-          "AVALON.TABLE.APPROVE",
-          "AVALON.TABLE.REJECT",
-          "AVALON.UI.VOTE_REGISTERED_WAIT",
-          "AVALON.UI.CHOSEN_FOR_QUEST_TIP",
-          "AVALON.UI.CAST_QUEST_CARD_BTN",
-          "AVALON.UI.QUEST_CARD_SUBMITTED_WAIT",
-          "AVALON.UI.QUEST_UNDERWAY_WAIT",
-          "AVALON.UI.LADY_HOLDER_TIP",
-          "AVALON.TABLE.LADY_INVESTIGATE",
-          "AVALON.UI.ASSASSIN_TURN_TIP",
-          "AVALON.TABLE.ASSASSINATE_BTN",
           "AVALON.UI.HISTORY_TITLE",
           "AVALON.UI.HISTORY_COUNT",
           "AVALON.UI.COL_QUEST",
@@ -625,7 +683,67 @@
         "memoryLeakUnsubscribe": true
       },
       "ambiguitiesOrSuspectedBugs": [],
-      "lastContentHash": "ef11c6b105b8"
+      "lastContentHash": "1abba73cb484"
+    },
+    "balik-kampung-3d-highway": {
+      "filePath": "src/app/games/balik-kampung/components/balik-kampung-3d-highway/balik-kampung-3d-highway.component.ts",
+      "templatePath": "[inline]",
+      "specPath": "src/app/games/balik-kampung/components/balik-kampung-3d-highway/balik-kampung-3d-highway.component.spec.ts",
+      "selector": "app-balik-kampung-3d-highway",
+      "className": "BalikKampung3dHighwayComponent",
+      "importedTypes": [
+        "CommonModule"
+      ],
+      "isStandalone": true,
+      "isInlineTemplate": true,
+      "specStatus": "TRIAGED",
+      "specMetrics": {
+        "tests": 3,
+        "meaningfulAssertions": 15,
+        "trivialAssertions": 0,
+        "scaffoldMarker": false
+      },
+      "detectedFeatures": {
+        "inputs": [
+          "segments",
+          "players",
+          "mySeat",
+          "activeSeat",
+          "animatedPositions",
+          "reachableOptions",
+          "previewOptions"
+        ],
+        "outputs": [
+          "optionClicked",
+          "optionHovered",
+          "readyChange"
+        ],
+        "models": [],
+        "templateBranches": 1,
+        "interactiveEvents": [
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "pointercancel",
+          "pointerleave",
+          "wheel",
+          "click"
+        ],
+        "reactiveForms": [],
+        "i18nKeys": [],
+        "rbacDirectives": [],
+        "rxJsSubscriptions": 0
+      },
+      "dimensionsVerified": {
+        "functionalAndEdgeCases": false,
+        "errorAndDegradedStates": false,
+        "rbac": true,
+        "a11y": false,
+        "i18n": true,
+        "memoryLeakUnsubscribe": true
+      },
+      "ambiguitiesOrSuspectedBugs": [],
+      "lastContentHash": "66757d64f0de"
     },
     "balik-kampung-board": {
       "filePath": "src/app/games/balik-kampung/components/balik-kampung-board/balik-kampung-board.component.ts",
@@ -635,7 +753,8 @@
       "className": "BalikKampungBoardComponent",
       "importedTypes": [
         "CommonModule",
-        "TranslatePipe"
+        "TranslatePipe",
+        "BalikKampung3dHighwayComponent"
       ],
       "isStandalone": true,
       "isInlineTemplate": false,
@@ -650,9 +769,12 @@
         "inputs": [],
         "outputs": [],
         "models": [],
-        "templateBranches": 139,
+        "templateBranches": 140,
         "interactiveEvents": [
           "click",
+          "readyChange",
+          "optionHovered",
+          "optionClicked",
           "mouseenter",
           "mouseleave",
           "focus",
@@ -743,7 +865,7 @@
         "memoryLeakUnsubscribe": true
       },
       "ambiguitiesOrSuspectedBugs": [],
-      "lastContentHash": "9c94afdbbbb7"
+      "lastContentHash": "781db5c92659"
     },
     "balik-kampung-lobby": {
       "filePath": "src/app/games/balik-kampung/components/balik-kampung-lobby/balik-kampung-lobby.component.ts",
@@ -823,6 +945,61 @@
       "ambiguitiesOrSuspectedBugs": [],
       "lastContentHash": "e522e98f9ba6"
     },
+    "monopoly-3d-board": {
+      "filePath": "src/app/games/monopoly/components/monopoly-3d-board/monopoly-3d-board.component.ts",
+      "templatePath": "[inline]",
+      "specPath": "src/app/games/monopoly/components/monopoly-3d-board/monopoly-3d-board.component.spec.ts",
+      "selector": "app-monopoly-3d-board",
+      "className": "Monopoly3dBoardComponent",
+      "importedTypes": [
+        "CommonModule"
+      ],
+      "isStandalone": true,
+      "isInlineTemplate": true,
+      "specStatus": "TRIAGED",
+      "specMetrics": {
+        "tests": 3,
+        "meaningfulAssertions": 20,
+        "trivialAssertions": 0,
+        "scaffoldMarker": false
+      },
+      "detectedFeatures": {
+        "inputs": [
+          "view",
+          "spaces",
+          "rolling"
+        ],
+        "outputs": [
+          "spaceClicked",
+          "readyChange"
+        ],
+        "models": [],
+        "templateBranches": 3,
+        "interactiveEvents": [
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "pointercancel",
+          "pointerleave",
+          "wheel",
+          "click"
+        ],
+        "reactiveForms": [],
+        "i18nKeys": [],
+        "rbacDirectives": [],
+        "rxJsSubscriptions": 0
+      },
+      "dimensionsVerified": {
+        "functionalAndEdgeCases": false,
+        "errorAndDegradedStates": false,
+        "rbac": true,
+        "a11y": false,
+        "i18n": true,
+        "memoryLeakUnsubscribe": true
+      },
+      "ambiguitiesOrSuspectedBugs": [],
+      "lastContentHash": "99bce872e675"
+    },
     "monopoly-board": {
       "filePath": "src/app/games/monopoly/components/monopoly-board/monopoly-board.component.ts",
       "templatePath": "src/app/games/monopoly/components/monopoly-board/monopoly-board.component.html",
@@ -833,7 +1010,8 @@
         "CommonModule",
         "FormsModule",
         "TranslatePipe",
-        "RealDiceComponent"
+        "RealDiceComponent",
+        "Monopoly3dBoardComponent"
       ],
       "isStandalone": true,
       "isInlineTemplate": false,
@@ -848,8 +1026,10 @@
         "inputs": [],
         "outputs": [],
         "models": [],
-        "templateBranches": 85,
+        "templateBranches": 86,
         "interactiveEvents": [
+          "readyChange",
+          "spaceClicked",
           "click",
           "ngModelChange",
           "change"
@@ -939,7 +1119,7 @@
         "memoryLeakUnsubscribe": true
       },
       "ambiguitiesOrSuspectedBugs": [],
-      "lastContentHash": "6b786529ac11"
+      "lastContentHash": "886d7a174e2d"
     },
     "monopoly-lobby": {
       "filePath": "src/app/games/monopoly/components/monopoly-lobby/monopoly-lobby.component.ts",
@@ -1016,6 +1196,61 @@
       "ambiguitiesOrSuspectedBugs": [],
       "lastContentHash": "337ed158d91a"
     },
+    "pandemic-3d-board": {
+      "filePath": "src/app/games/pandemic/components/pandemic-3d-board/pandemic-3d-board.component.ts",
+      "templatePath": "[inline]",
+      "specPath": "src/app/games/pandemic/components/pandemic-3d-board/pandemic-3d-board.component.spec.ts",
+      "selector": "app-pandemic-3d-board",
+      "className": "Pandemic3dBoardComponent",
+      "importedTypes": [
+        "CommonModule"
+      ],
+      "isStandalone": true,
+      "isInlineTemplate": true,
+      "specStatus": "TRIAGED",
+      "specMetrics": {
+        "tests": 3,
+        "meaningfulAssertions": 16,
+        "trivialAssertions": 0,
+        "scaffoldMarker": false
+      },
+      "detectedFeatures": {
+        "inputs": [
+          "view",
+          "selectedCityId",
+          "selectedRegion"
+        ],
+        "outputs": [
+          "cityClicked",
+          "readyChange"
+        ],
+        "models": [],
+        "templateBranches": 1,
+        "interactiveEvents": [
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "pointercancel",
+          "pointerleave",
+          "wheel",
+          "click"
+        ],
+        "reactiveForms": [],
+        "i18nKeys": [],
+        "rbacDirectives": [],
+        "rxJsSubscriptions": 0
+      },
+      "dimensionsVerified": {
+        "functionalAndEdgeCases": false,
+        "errorAndDegradedStates": false,
+        "rbac": true,
+        "a11y": false,
+        "i18n": true,
+        "memoryLeakUnsubscribe": true
+      },
+      "ambiguitiesOrSuspectedBugs": [],
+      "lastContentHash": "997bc75c0ef6"
+    },
     "pandemic-board": {
       "filePath": "src/app/games/pandemic/components/pandemic-board/pandemic-board.component.ts",
       "templatePath": "src/app/games/pandemic/components/pandemic-board/pandemic-board.component.html",
@@ -1025,7 +1260,8 @@
       "importedTypes": [
         "CommonModule",
         "FormsModule",
-        "TranslatePipe"
+        "TranslatePipe",
+        "Pandemic3dBoardComponent"
       ],
       "isStandalone": true,
       "isInlineTemplate": false,
@@ -1040,7 +1276,7 @@
         "inputs": [],
         "outputs": [],
         "models": [],
-        "templateBranches": 87,
+        "templateBranches": 89,
         "interactiveEvents": [
           "col",
           "click",
@@ -1050,6 +1286,8 @@
           "pointerup",
           "pointercancel",
           "pointerleave",
+          "readyChange",
+          "cityClicked",
           "selCity.id",
           "ngModelChange"
         ],
@@ -1138,7 +1376,7 @@
         "memoryLeakUnsubscribe": true
       },
       "ambiguitiesOrSuspectedBugs": [],
-      "lastContentHash": "0cfc30e178c3"
+      "lastContentHash": "0c359cdbd76c"
     },
     "pandemic-lobby": {
       "filePath": "src/app/games/pandemic/components/pandemic-lobby/pandemic-lobby.component.ts",
@@ -1258,6 +1496,7 @@
           "HEADER.BADGE_PANDEMIC",
           "HEADER.BADGE_BALIK_KAMPUNG",
           "HEADER.BADGE_PAVILION",
+          "HEADER.ALL_GAMES",
           "HEADER.RULEBOOK"
         ],
         "rbacDirectives": [],
@@ -1272,7 +1511,7 @@
         "memoryLeakUnsubscribe": true
       },
       "ambiguitiesOrSuspectedBugs": [],
-      "lastContentHash": "7906516208af"
+      "lastContentHash": "d517a85178e7"
     },
     "hub": {
       "filePath": "src/app/pages/hub/hub.component.ts",
@@ -1283,14 +1522,15 @@
       "importedTypes": [
         "CommonModule",
         "FormsModule",
-        "TranslatePipe"
+        "TranslatePipe",
+        "Pavilion3dShowcaseComponent"
       ],
       "isStandalone": true,
       "isInlineTemplate": false,
       "specStatus": "TRIAGED",
       "specMetrics": {
         "tests": 8,
-        "meaningfulAssertions": 53,
+        "meaningfulAssertions": 56,
         "trivialAssertions": 0,
         "scaffoldMarker": false
       },
@@ -1302,24 +1542,30 @@
         "interactiveEvents": [
           "ngModelChange",
           "click",
-          "keyup.enter"
+          "keyup.enter",
+          "themeSelected",
+          "mouseenter",
+          "focus"
         ],
         "reactiveForms": [],
         "i18nKeys": [
-          "HUB.HERO_TITLE",
+          "HUB.BADGE",
           "HUB.NICKNAME_LABEL",
           "HUB.NICKNAME_PLACEHOLDER",
           "COMMON.SAVE",
           "COMMON.CANCEL",
           "HUB.EDIT_NICKNAME",
-          "HUB.SAVED_BADGE",
-          "HUB.SAVED_TITLE",
-          "HUB.SAVED_RESUME_BTN",
-          "HUB.SAVED_DELETE_BTN",
+          "HUB.HERO_TITLE",
+          "HUB.HERO_SUBTITLE",
           "HUB.JOIN_HEADING",
           "HUB.JOIN_SUBTEXT",
           "HUB.JOIN_PLACEHOLDER",
           "HUB.JOIN_BUTTON",
+          "HUB.PREFIX_HINT",
+          "HUB.SAVED_BADGE",
+          "HUB.SAVED_TITLE",
+          "HUB.SAVED_RESUME_BTN",
+          "HUB.SAVED_DELETE_BTN",
           "HUB.SELECT_GAME_HEADING",
           "HUB.TAP_FOR_DETAILS",
           "COMMON.CLOSE",
@@ -1337,7 +1583,7 @@
         "memoryLeakUnsubscribe": true
       },
       "ambiguitiesOrSuspectedBugs": [],
-      "lastContentHash": "490bdc6576b0"
+      "lastContentHash": "bed075983e44"
     },
     "lobby": {
       "filePath": "src/app/pages/lobby/lobby.component.ts",
@@ -1467,6 +1713,67 @@
       "ambiguitiesOrSuspectedBugs": [],
       "lastContentHash": "1855a865de64"
     },
+    "mahjong-3d-table": {
+      "filePath": "src/app/pages/table/mahjong-3d-table.component.ts",
+      "templatePath": "[inline]",
+      "specPath": "src/app/pages/table/mahjong-3d-table.component.spec.ts",
+      "selector": "app-mahjong-3d-table",
+      "className": "Mahjong3dTableComponent",
+      "importedTypes": [
+        "CommonModule"
+      ],
+      "isStandalone": true,
+      "isInlineTemplate": true,
+      "specStatus": "TRIAGED",
+      "specMetrics": {
+        "tests": 3,
+        "meaningfulAssertions": 11,
+        "trivialAssertions": 0,
+        "scaffoldMarker": false
+      },
+      "detectedFeatures": {
+        "inputs": [
+          "activeDir",
+          "roundWindGlyph",
+          "wallCount",
+          "isThreePlayer",
+          "topPlayer",
+          "leftPlayer",
+          "rightPlayer",
+          "selfPlayer",
+          "discardPool",
+          "lastDiscardId"
+        ],
+        "outputs": [
+          "readyChange"
+        ],
+        "models": [],
+        "templateBranches": 0,
+        "interactiveEvents": [
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "pointercancel",
+          "pointerleave",
+          "wheel",
+          "click"
+        ],
+        "reactiveForms": [],
+        "i18nKeys": [],
+        "rbacDirectives": [],
+        "rxJsSubscriptions": 0
+      },
+      "dimensionsVerified": {
+        "functionalAndEdgeCases": false,
+        "errorAndDegradedStates": false,
+        "rbac": true,
+        "a11y": false,
+        "i18n": true,
+        "memoryLeakUnsubscribe": true
+      },
+      "ambiguitiesOrSuspectedBugs": [],
+      "lastContentHash": "7783463677f9"
+    },
     "table": {
       "filePath": "src/app/pages/table/table.component.ts",
       "templatePath": "src/app/pages/table/table.component.html",
@@ -1475,7 +1782,8 @@
       "className": "TableComponent",
       "importedTypes": [
         "TileComponent",
-        "TranslatePipe"
+        "TranslatePipe",
+        "Mahjong3dTableComponent"
       ],
       "isStandalone": true,
       "isInlineTemplate": false,
@@ -1490,9 +1798,10 @@
         "inputs": [],
         "outputs": [],
         "models": [],
-        "templateBranches": 82,
+        "templateBranches": 83,
         "interactiveEvents": [
           "click",
+          "readyChange",
           "change"
         ],
         "reactiveForms": [],
@@ -1557,7 +1866,7 @@
         "memoryLeakUnsubscribe": true
       },
       "ambiguitiesOrSuspectedBugs": [],
-      "lastContentHash": "94cad2b38a9d"
+      "lastContentHash": "e90abad4a04b"
     },
     "real-dice": {
       "filePath": "src/app/shared/dice/real-dice.component.ts",
@@ -1572,8 +1881,8 @@
       "isInlineTemplate": false,
       "specStatus": "TRIAGED",
       "specMetrics": {
-        "tests": 4,
-        "meaningfulAssertions": 45,
+        "tests": 5,
+        "meaningfulAssertions": 52,
         "trivialAssertions": 0,
         "scaffoldMarker": false
       },
@@ -1586,7 +1895,10 @@
         "outputs": [],
         "models": [],
         "templateBranches": 4,
-        "interactiveEvents": [],
+        "interactiveEvents": [
+          "pointermove",
+          "pointerleave"
+        ],
         "reactiveForms": [],
         "i18nKeys": [
           "MONOPOLY.UI_DICE_SUM",
@@ -1604,7 +1916,7 @@
         "memoryLeakUnsubscribe": true
       },
       "ambiguitiesOrSuspectedBugs": [],
-      "lastContentHash": "e9210f78333e"
+      "lastContentHash": "157da3feefea"
     },
     "exit-confirm-dialog": {
       "filePath": "src/app/shared/exit-confirm-dialog/exit-confirm-dialog.component.ts",
@@ -1762,6 +2074,62 @@
       "ambiguitiesOrSuspectedBugs": [],
       "lastContentHash": "69fac66dd5c5"
     },
+    "pavilion-3d-showcase": {
+      "filePath": "src/app/shared/three/pavilion-3d-showcase.component.ts",
+      "templatePath": "src/app/shared/three/pavilion-3d-showcase.component.html",
+      "specPath": "src/app/shared/three/pavilion-3d-showcase.component.spec.ts",
+      "selector": "app-pavilion-3d-showcase",
+      "className": "Pavilion3dShowcaseComponent",
+      "importedTypes": [
+        "CommonModule",
+        "TranslatePipe"
+      ],
+      "isStandalone": true,
+      "isInlineTemplate": false,
+      "specStatus": "TRIAGED",
+      "specMetrics": {
+        "tests": 4,
+        "meaningfulAssertions": 27,
+        "trivialAssertions": 0,
+        "scaffoldMarker": false
+      },
+      "detectedFeatures": {
+        "inputs": [
+          "sceneTheme",
+          "compact",
+          "showSwitcher"
+        ],
+        "outputs": [
+          "themeSelected"
+        ],
+        "models": [],
+        "templateBranches": 5,
+        "interactiveEvents": [
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "pointerleave",
+          "click"
+        ],
+        "reactiveForms": [],
+        "i18nKeys": [
+          "HUB.STAGE_3D_BADGE",
+          "HUB.STAGE_3D_HINT"
+        ],
+        "rbacDirectives": [],
+        "rxJsSubscriptions": 0
+      },
+      "dimensionsVerified": {
+        "functionalAndEdgeCases": false,
+        "errorAndDegradedStates": false,
+        "rbac": true,
+        "a11y": false,
+        "i18n": false,
+        "memoryLeakUnsubscribe": true
+      },
+      "ambiguitiesOrSuspectedBugs": [],
+      "lastContentHash": "83fc29419690"
+    },
     "tile": {
       "filePath": "src/app/shared/tile/tile.component.ts",
       "templatePath": "src/app/shared/tile/tile.component.html",
@@ -1816,7 +2184,8 @@
         "user"
       ],
       "components": [
-        "hub"
+        "hub",
+        "pavilion-3d-showcase"
       ],
       "services": [
         "game-session-manager",
@@ -1880,7 +2249,8 @@
       ],
       "components": [
         "table",
-        "tile"
+        "tile",
+        "mahjong-3d-table"
       ],
       "services": [
         "mahjong-session"
@@ -1942,7 +2312,8 @@
       ],
       "components": [
         "monopoly-board",
-        "real-dice"
+        "real-dice",
+        "monopoly-3d-board"
       ],
       "services": [
         "game-session-manager",
@@ -2007,7 +2378,8 @@
         "user"
       ],
       "components": [
-        "avalon-table"
+        "avalon-table",
+        "avalon-3d-board"
       ],
       "services": [
         "shell-ui",
@@ -2069,7 +2441,8 @@
         "user"
       ],
       "components": [
-        "pandemic-board"
+        "pandemic-board",
+        "pandemic-3d-board"
       ],
       "services": [
         "shell-ui",
@@ -2132,7 +2505,8 @@
         "user"
       ],
       "components": [
-        "balik-kampung-board"
+        "balik-kampung-board",
+        "balik-kampung-3d-highway"
       ],
       "services": [
         "shell-ui",

@@ -54,6 +54,16 @@ describe('HubComponent', () => {
     expect(el.querySelector('.balik-kampung-card') !== null).toBe(true);
     expect(el.querySelector('.game-detail-modal')).toBe(null);
     expect(el.querySelectorAll('.card-features').length).toBe(0);
+    expect(el.querySelectorAll('app-pavilion-3d-showcase').length).toBe(1);
+
+    // Hovering a game card or selecting a 3D showcase theme updates previewGame
+    component.onCardHover('pandemic');
+    fixture.detectChanges();
+    expect(component.previewGame()).toBe('pandemic');
+
+    component.onShowcaseThemeSelect('balik-kampung');
+    fixture.detectChanges();
+    expect(component.previewGame()).toBe('balik-kampung');
   });
 
   it('opens the game detail dialog when a tile is clicked and enters the game only via the dialog enter button', () => {

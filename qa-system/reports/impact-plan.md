@@ -1,7 +1,7 @@
 # Incremental QA & User Manual Impact Plan
 
 - **Compared Against**: `df1b32d01b1010c8dccc52fb8a13543529192948`
-- **Changed Files Detected**: 150
+- **Changed Files Detected**: 177
 - **OpenAPI Contract Changed**: No
 - **i18n Translations Changed**: YES (re-run locale manual snapshots)
 
@@ -38,7 +38,13 @@
 - [Component] `src/app/games/pandemic/components/pandemic-lobby/pandemic-lobby.component.spec.ts` (Status: **TRIAGED**)
 - [Component] `src/app/pages/placeholder/game-placeholder.component.spec.ts` (Status: **TRIAGED**)
 - [Component] `src/app/shared/rulebook-dialog/rulebook-dialog.component.spec.ts` (Status: **TRIAGED**)
+- [Component] `src/app/games/avalon/components/avalon-3d-board/avalon-3d-board.component.spec.ts` (Status: **TRIAGED**)
+- [Component] `src/app/games/balik-kampung/components/balik-kampung-3d-highway/balik-kampung-3d-highway.component.spec.ts` (Status: **TRIAGED**)
+- [Component] `src/app/games/monopoly/components/monopoly-3d-board/monopoly-3d-board.component.spec.ts` (Status: **TRIAGED**)
+- [Component] `src/app/games/pandemic/components/pandemic-3d-board/pandemic-3d-board.component.spec.ts` (Status: **TRIAGED**)
+- [Component] `src/app/pages/table/mahjong-3d-table.component.spec.ts` (Status: **TRIAGED**)
 - [Component] `src/app/shared/dice/real-dice.component.spec.ts` (Status: **TRIAGED**)
+- [Component] `src/app/shared/three/pavilion-3d-showcase.component.spec.ts` (Status: **TRIAGED**)
 - [Component] `src/app/shared/tile/tile.component.spec.ts` (Status: **TRIAGED**)
 
 ## 2. Impacted Playwright E2E Journeys & Manual Chapters

@@ -2,86 +2,184 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: 1080px;
+  max-width: 1220px;
+}
+
+.hub-hero-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.hero-copy-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 54%),
+    linear-gradient(160deg, rgba(15, 25, 46, 0.9), rgba(7, 13, 25, 0.94));
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.hero-stage-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(160deg, rgba(12, 22, 40, 0.88), rgba(6, 11, 22, 0.94));
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+.hero-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.36);
 }
 
 .hub-hero {
-  text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 0 4px;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .hero-title {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: #f8fafc;
-  letter-spacing: -0.5px;
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  font-size: 2.35rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.6px;
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 55%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  max-width: 58ch;
 }
 
 .nickname-card {
   display: inline-flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 10px;
-  background: rgba(0, 0, 0, 0.32);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 6px 16px;
+  gap: 8px;
+  background: rgba(4, 10, 20, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 12px;
   border-radius: 999px;
-  margin-top: 4px;
   max-width: 100%;
 }
 
 .nickname-label {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   color: var(--text-secondary);
 }
 
 .nickname-val {
-  font-weight: 700;
+  font-weight: 800;
   color: #38bdf8;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
 }
 
 .nickname-display-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .nickname-edit-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .nickname-input {
-  max-width: 160px;
-  height: 32px;
+  max-width: 148px;
+  height: 30px;
 }
 
-.btn-sm {
-  height: 28px;
-  padding: 0 10px;
-  font-size: 0.78rem;
+.join-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(3, 8, 18, 0.52);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.join-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-heading {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.section-subtext {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.join-form-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.join-btn {
+  flex-shrink: 0;
+  padding: 0 20px;
+}
+
+.join-prefix-legend {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  letter-spacing: 0.15px;
+}
+
+.join-alert {
+  margin-top: 2px;
+  text-align: left;
 }
 
 .saved-game-card {
-  max-width: 680px;
   width: 100%;
-  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   border-color: rgba(0, 210, 133, 0.45);
-  background: linear-gradient(135deg, rgba(6, 78, 59, 0.45), rgba(15, 23, 42, 0.85));
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.48), rgba(15, 23, 42, 0.88));
 }
 
 .saved-game-info {
@@ -120,52 +218,28 @@
   flex-shrink: 0;
 }
 
-.join-card {
-  max-width: 680px;
-  width: 100%;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.section-heading {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #f1f5f9;
-  margin-bottom: 4px;
-}
-
-.section-subtext {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin-bottom: 14px;
-}
-
-.join-form-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.join-btn {
-  flex-shrink: 0;
-  padding: 0 20px;
-}
-
-.join-alert {
-  margin-top: 12px;
-  text-align: left;
-}
-
 .games-section {
   display: flex;
   flex-direction: column;
+  gap: 16px;
+}
+
+.games-section-bar {
+  display: flex;
+  align-items: center;
   gap: 14px;
 }
 
+.games-divider-line {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.3), transparent);
+}
+
 .games-section-heading {
-  font-size: 1.05rem;
+  font-size: 0.96rem;
   font-weight: 800;
-  letter-spacing: 0.4px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   color: #cbd5e1;
   text-align: center;
@@ -173,28 +247,38 @@
 
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 18px;
 }
 
 .game-tile {
+  grid-column: span 2;
   appearance: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
-  gap: 10px;
-  padding: 22px 18px 18px;
+  gap: 12px;
+  padding: 22px 20px 18px;
   cursor: pointer;
   color: var(--text-primary);
   position: relative;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.game-tile:hover {
+.mahjong-card,
+.monopoly-card {
+  grid-column: span 3;
+}
+
+.game-tile:hover,
+.game-tile.is-previewed {
   transform: translateY(-4px);
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 20px 42px rgba(0, 0, 0, 0.56);
 }
 
 .game-tile:focus-visible {
@@ -203,48 +287,75 @@
 }
 
 .mahjong-card {
-  background: linear-gradient(160deg, rgba(6, 78, 59, 0.52), rgba(10, 25, 38, 0.92));
+  background:
+    radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.22), transparent 62%),
+    linear-gradient(160deg, rgba(6, 78, 59, 0.55), rgba(8, 22, 34, 0.94));
   border-color: rgba(16, 185, 129, 0.42);
 }
 
-.mahjong-card:hover {
+.mahjong-card:hover,
+.mahjong-card.is-previewed {
   border-color: #34d399;
 }
 
 .monopoly-card {
-  background: linear-gradient(160deg, rgba(113, 63, 18, 0.48), rgba(15, 23, 42, 0.92));
+  background:
+    radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.2), transparent 62%),
+    linear-gradient(160deg, rgba(113, 63, 18, 0.5), rgba(13, 20, 38, 0.94));
   border-color: rgba(234, 179, 8, 0.45);
 }
 
-.monopoly-card:hover {
+.monopoly-card:hover,
+.monopoly-card.is-previewed {
   border-color: #facc15;
 }
 
 .avalon-card {
-  background: linear-gradient(160deg, rgba(127, 29, 29, 0.5), rgba(17, 15, 45, 0.92));
+  background:
+    radial-gradient(circle at 50% 0%, rgba(244, 63, 94, 0.22), transparent 62%),
+    linear-gradient(160deg, rgba(127, 29, 29, 0.52), rgba(15, 14, 42, 0.94));
   border-color: rgba(248, 113, 113, 0.42);
 }
 
-.avalon-card:hover {
-  border-color: #f87171;
+.avalon-card:hover,
+.avalon-card.is-previewed {
+  border-color: #fb7185;
 }
 
 .pandemic-card {
-  background: linear-gradient(160deg, rgba(8, 47, 73, 0.52), rgba(15, 23, 42, 0.92));
+  background:
+    radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.22), transparent 62%),
+    linear-gradient(160deg, rgba(8, 47, 73, 0.55), rgba(12, 20, 38, 0.94));
   border-color: rgba(6, 182, 212, 0.42);
 }
 
-.pandemic-card:hover {
+.pandemic-card:hover,
+.pandemic-card.is-previewed {
   border-color: #22d3ee;
 }
 
 .balik-kampung-card {
-  background: linear-gradient(160deg, rgba(0, 90, 54, 0.58), rgba(15, 23, 42, 0.92));
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 209, 0, 0.18), transparent 62%),
+    linear-gradient(160deg, rgba(0, 90, 54, 0.58), rgba(12, 20, 38, 0.94));
   border-color: rgba(255, 209, 0, 0.45);
 }
 
-.balik-kampung-card:hover {
+.balik-kampung-card:hover,
+.balik-kampung-card.is-previewed {
   border-color: #ffd100;
+}
+
+.tile-top-strip {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.tile-copy-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .card-badge {
@@ -253,7 +364,7 @@
   justify-content: center;
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
   border: 1px solid currentColor;
   max-width: 100%;
@@ -280,65 +391,72 @@
 }
 
 .btn-bio {
-  background: #0891b2;
+  background: linear-gradient(135deg, #0891b2, #0369a1);
   color: #ffffff;
-  border-color: #06b6d4;
+  border-color: #22d3ee;
+  font-weight: 800;
 }
 
 .btn-bio:hover {
-  background: #06b6d4;
+  background: linear-gradient(135deg, #06b6d4, #0284c7);
 }
 
 .badge-highway {
   color: #fef08a;
-  background: rgba(0, 90, 54, 0.55);
+  background: rgba(0, 90, 54, 0.58);
 }
 
 .btn-highway {
-  background: #006b40;
+  background: linear-gradient(135deg, #007a49, #005a36);
   color: #ffffff;
   border-color: #ffd100;
+  font-weight: 800;
 }
 
 .btn-highway:hover {
-  background: #00824e;
+  background: linear-gradient(135deg, #059669, #006b40);
 }
 
 .tile-emblem {
-  width: 76px;
-  height: 76px;
-  border-radius: 20px;
+  width: 78px;
+  height: 78px;
+  border-radius: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 4px 0;
+  margin: 2px 0;
   flex-shrink: 0;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 10px 24px rgba(0, 0, 0, 0.36);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.22), 0 12px 26px rgba(0, 0, 0, 0.42);
+  transition: transform 0.2s ease;
+}
+
+.game-tile:hover .tile-emblem {
+  transform: scale(1.05);
 }
 
 .emblem-mahjong {
-  background: radial-gradient(circle at 35% 30%, rgba(16, 185, 129, 0.35), rgba(6, 78, 59, 0.75));
-  border: 1px solid rgba(110, 231, 183, 0.4);
+  background: radial-gradient(circle at 35% 30%, rgba(16, 185, 129, 0.38), rgba(6, 78, 59, 0.78));
+  border: 1px solid rgba(110, 231, 183, 0.45);
 }
 
 .emblem-monopoly {
-  background: radial-gradient(circle at 35% 30%, rgba(234, 179, 8, 0.35), rgba(113, 63, 18, 0.75));
-  border: 1px solid rgba(253, 224, 71, 0.45);
+  background: radial-gradient(circle at 35% 30%, rgba(234, 179, 8, 0.38), rgba(113, 63, 18, 0.78));
+  border: 1px solid rgba(253, 224, 71, 0.48);
 }
 
 .emblem-avalon {
-  background: radial-gradient(circle at 35% 30%, rgba(225, 29, 72, 0.35), rgba(49, 16, 47, 0.8));
-  border: 1px solid rgba(252, 165, 165, 0.42);
+  background: radial-gradient(circle at 35% 30%, rgba(225, 29, 72, 0.38), rgba(49, 16, 47, 0.82));
+  border: 1px solid rgba(252, 165, 165, 0.45);
 }
 
 .emblem-pandemic {
-  background: radial-gradient(circle at 35% 30%, rgba(6, 182, 212, 0.35), rgba(8, 47, 73, 0.8));
-  border: 1px solid rgba(103, 232, 249, 0.42);
+  background: radial-gradient(circle at 35% 30%, rgba(6, 182, 212, 0.38), rgba(8, 47, 73, 0.82));
+  border: 1px solid rgba(103, 232, 249, 0.45);
 }
 
 .emblem-balik-kampung {
-  background: radial-gradient(circle at 35% 30%, rgba(255, 209, 0, 0.32), rgba(0, 90, 54, 0.85));
-  border: 1px solid rgba(255, 209, 0, 0.55);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 209, 0, 0.34), rgba(0, 90, 54, 0.88));
+  border: 1px solid rgba(255, 209, 0, 0.58);
 }
 
 .tile-svg {
@@ -347,39 +465,41 @@
 }
 
 .card-title {
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: #ffffff;
   line-height: 1.3;
 }
 
 .card-players {
-  font-size: 0.8rem;
+  font-size: 0.81rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
 
 .tile-cta-hint {
-  margin-top: 4px;
+  margin-top: 2px;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #94a3b8;
-  padding: 4px 12px;
+  color: #cbd5e1;
+  padding: 5px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  transition: background 0.15s ease, color 0.15s ease;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .game-tile:hover .tile-cta-hint {
-  background: rgba(255, 255, 255, 0.14);
-  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
 }
 
 .game-detail-modal {
-  max-width: min(560px, 95vw);
+  max-width: min(580px, 95vw);
   max-height: 90vh;
 }
 
@@ -448,9 +568,9 @@
   flex-direction: column;
   gap: 9px;
   padding: 14px;
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
   font-size: 0.85rem;
   color: #cbd5e1;
 }
@@ -470,18 +590,50 @@
   min-width: 150px;
 }
 
+@media (max-width: 960px) {
+  .hub-hero-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-tile,
+  .mahjong-card,
+  .monopoly-card {
+    grid-column: span 1;
+  }
+
+  .balik-kampung-card {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 768px) {
   .hub-container {
     gap: 16px;
   }
 
+  .hero-copy-card {
+    padding: 16px;
+  }
+
+  .hero-stage-card {
+    padding: 12px;
+  }
+
   .hero-title {
-    font-size: 1.65rem;
+    font-size: 1.72rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.86rem;
   }
 
   .nickname-card {
-    border-radius: 16px;
-    padding: 8px 14px;
+    border-radius: 14px;
+    padding: 6px 12px;
   }
 
   .saved-game-card {
@@ -511,14 +663,18 @@
     gap: 12px;
   }
 
+  .balik-kampung-card {
+    grid-column: span 1;
+  }
+
   .game-tile {
-    padding: 16px 12px 14px;
-    gap: 8px;
+    padding: 16px 14px 14px;
+    gap: 9px;
   }
 
   .tile-emblem {
-    width: 60px;
-    height: 60px;
+    width: 62px;
+    height: 62px;
     border-radius: 16px;
   }
 
@@ -528,11 +684,11 @@
   }
 
   .card-title {
-    font-size: 1rem;
+    font-size: 1.04rem;
   }
 
   .card-players {
-    font-size: 0.74rem;
+    font-size: 0.76rem;
   }
 
   .detail-header-row {

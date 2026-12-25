@@ -1,19 +1,23 @@
 .mj-tile {
   position: relative;
-  width: var(--tile-w, 44px);
-  height: var(--tile-h, 62px);
-  background: linear-gradient(180deg, #fffef9 0%, var(--ivory) 78%, var(--ivory-shade) 100%);
-  border: 1px solid #cfc6ae;
-  border-bottom: 4px solid #15803d;
-  border-radius: 7px;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.38);
+  width: var(--tile-w, 45px);
+  height: var(--tile-h, 63px);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf0 74%, #e4dbc4 100%);
+  border: 1px solid #d4cab2;
+  border-bottom: 5px solid #0d7a49;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1.5px 0 #ffffff,
+    inset 0 -2px 3px rgba(154, 139, 110, 0.35),
+    0 5px 11px rgba(0, 0, 0, 0.44),
+    0 1px 2px rgba(0, 0, 0, 0.3);
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: var(--navy);
   flex-shrink: 0;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s ease, border-color 0.14s ease;
 }
 
 .mj-tile.clickable {
@@ -21,70 +25,88 @@
 }
 
 .mj-tile.clickable:active {
-  transform: scale(0.96);
+  transform: translateY(-2px) scale(0.97);
 }
 
 .mj-tile.highlight-last {
-  box-shadow: 0 0 0 2px #facc15, 0 0 12px rgba(250, 204, 21, 0.85);
+  box-shadow:
+    inset 0 1.5px 0 #ffffff,
+    0 0 0 2px #facc15,
+    0 0 14px rgba(250, 204, 21, 0.88);
 }
 
 .mj-tile.selected {
-  transform: translateY(-10px);
+  transform: translateY(-11px);
   border-color: #00d285;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.55), 0 0 0 2.5px #00d285;
+  box-shadow:
+    inset 0 1.5px 0 #ffffff,
+    0 12px 22px rgba(0, 0, 0, 0.58),
+    0 0 0 2.5px #00d285;
 }
 
 .mj-tile.drawn-gap {
-  margin-left: var(--drawn-gap, 12px);
+  margin-left: var(--drawn-gap, 13px);
 }
 
 .mj-tile.sm {
   width: var(--tile-sm-w, 29px);
   height: var(--tile-sm-h, 40px);
-  border-bottom-width: 3px;
-  border-radius: 5px;
+  border-bottom-width: 3.5px;
+  border-radius: 5.5px;
 }
 
 .mj-tile.xs {
   width: var(--tile-xs-w, 23px);
   height: var(--tile-xs-h, 32px);
-  border-bottom-width: 2px;
-  border-radius: 4px;
+  border-bottom-width: 2.5px;
+  border-radius: 4.5px;
 }
 
 .mj-tile.tile-back {
-  background: linear-gradient(145deg, #198763, #0e543d);
+  background: linear-gradient(155deg, #1ea378 0%, #0f6e4f 62%, #094934 100%);
   border-color: #34d399;
-  border-bottom-color: #064e3b;
+  border-bottom-color: #053b2a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 8px rgba(0, 0, 0, 0.42);
 }
 
 .mj-tile.tile-back::after {
   content: '';
   width: 72%;
   height: 76%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 3.5px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.06) 2px,
+    transparent 2px,
+    transparent 5px
+  );
 }
 
 .mj-tile.tile-joker {
-  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 85%, #fde68a 100%);
+  background: linear-gradient(180deg, #fffdf2 0%, #fef3c7 78%, #fcd34d 100%);
   border-color: #f59e0b;
   border-bottom-color: #b45309;
-  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.45);
+  box-shadow:
+    inset 0 1.5px 0 #ffffff,
+    0 5px 12px rgba(245, 158, 11, 0.42);
 }
 
 .mj-tile.tile-bonus {
-  background: linear-gradient(180deg, #fffef9 0%, #fef9ee 82%, #f3e8d0 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #fef9ee 80%, #f1e4c6 100%);
 }
 
 .t-corner {
   position: absolute;
   top: 2px;
-  left: 3px;
+  left: 3.5px;
   font-size: 0.62rem;
   font-weight: 800;
   line-height: 1;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .corner-gold {
@@ -104,23 +126,29 @@
 }
 
 .t-man-top {
-  font-size: 1.02rem;
+  font-family: 'STKaiti', 'KaiTi', 'BiauKai', 'Noto Serif SC', 'Songti SC', serif;
+  font-size: 1.12rem;
   font-weight: 900;
   color: #1e3a8a;
-  line-height: 1.05;
+  line-height: 1.02;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .t-man-bot {
-  font-size: 1.02rem;
+  font-family: 'STKaiti', 'KaiTi', 'BiauKai', 'Noto Serif SC', 'Songti SC', serif;
+  font-size: 1.14rem;
   font-weight: 900;
   color: var(--crimson);
-  line-height: 1.05;
+  line-height: 1.02;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .t-honor {
-  font-size: 1.44rem;
+  font-family: 'STKaiti', 'KaiTi', 'BiauKai', 'Noto Serif SC', 'Songti SC', serif;
+  font-size: 1.58rem;
   font-weight: 900;
   line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88);
 }
 
 .t-honor.red {
@@ -149,16 +177,26 @@
 }
 
 .t-bonus-icon {
-  font-size: 1.28rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 243, 199, 0.9), rgba(253, 230, 138, 0.45));
+  border: 1.5px solid rgba(180, 83, 9, 0.38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.14rem;
   line-height: 1;
   margin-top: 4px;
 }
 
 .t-joker-main {
-  font-size: 1.28rem;
+  font-family: 'STKaiti', 'KaiTi', 'BiauKai', 'Noto Serif SC', serif;
+  font-size: 1.38rem;
   font-weight: 900;
   color: var(--crimson);
   line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .t-joker-sub {
@@ -251,7 +289,10 @@
 @media (hover: hover) {
   .mj-tile.clickable:hover {
     transform: translateY(-8px);
-    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.5), 0 0 0 2px var(--gold);
+    box-shadow:
+      inset 0 1.5px 0 #ffffff,
+      0 11px 20px rgba(0, 0, 0, 0.52),
+      0 0 0 2px var(--gold);
   }
 }
 
@@ -260,7 +301,7 @@
     --tile-w: 39px;
     --tile-h: 53px;
     --drawn-gap: 8px;
-    border-bottom-width: 3px;
+    border-bottom-width: 3.5px;
   }
 
   .t-man-top,

@@ -510,13 +510,13 @@
 .road-segment-card {
   flex: 1 1 0;
   min-width: 0;
-  background: #141c27;
+  background: linear-gradient(180deg, #172130, #101722);
   border: 1.5px solid rgba(255, 255, 255, 0.24);
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
 .road-segment-card[data-kind='START'] {
@@ -714,7 +714,27 @@
 }
 
 .awas-armed-slot {
-  border-bottom: 2.5px solid #ef4444;
+  box-shadow: inset 0 0 0 1.5px rgba(239, 68, 68, 0.72);
+}
+
+.bk-3d-highway-stage {
+  display: none;
+  width: 100%;
+  height: 268px;
+}
+
+.bk-3d-highway-stage.is-visible {
+  display: block;
+}
+
+.highway-scroll-viewport.is-hidden-by-3d {
+  display: none;
+}
+
+.view-3d-highway-btn.is-3d-on {
+  border-color: #ffd100;
+  color: #fef08a;
+  background: rgba(255, 209, 0, 0.16);
 }
 
 .rnr-bay-slot {
@@ -1276,20 +1296,32 @@
   gap: 8px;
 }
 
+.cockpit-3d-mini {
+  width: 96px;
+  height: 54px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 209, 0, 0.42);
+  background: radial-gradient(circle, rgba(0, 102, 61, 0.45), rgba(6, 15, 24, 0.9));
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
 .action-card-btn {
   align-items: center;
   text-align: center;
-  background: #0f172a;
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-  border-radius: 10px;
-  padding: 8px 5px;
+  background: linear-gradient(180deg, #162234, #0b121e);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 3.5px solid rgba(0, 0, 0, 0.55);
+  border-radius: 12px;
+  padding: 10px 6px 8px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 4px;
+  gap: 5px;
   color: #f8fafc;
   cursor: pointer;
-  transition: transform 0.14s ease, border-color 0.14s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 14px rgba(0, 0, 0, 0.36);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .action-card-btn:disabled {
@@ -1444,22 +1476,26 @@
   align-items: baseline;
   gap: 7px;
   font-size: 0.76rem;
-  padding: 5px 8px;
-  border-radius: 7px;
-  background: rgba(0, 0, 0, 0.28);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   color: #e2e8f0;
 }
 
 .radio-item[data-tone='good'] {
-  border-left: 3px solid #10b981;
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.1);
 }
 
 .radio-item[data-tone='warn'] {
-  border-left: 3px solid #f59e0b;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.1);
 }
 
 .radio-item[data-tone='danger'] {
-  border-left: 3px solid #ef4444;
+  border-color: rgba(239, 68, 68, 0.48);
+  background: rgba(239, 68, 68, 0.12);
 }
 
 .radio-round {
@@ -1524,6 +1560,7 @@
 @media (max-width: 768px) {
   .bk-board-page {
     gap: 7px;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
   }
 
   .gantry-bar {
@@ -1536,6 +1573,20 @@
 
   .highway-panel {
     padding: 8px 9px;
+  }
+
+  .bk-3d-highway-stage {
+    height: clamp(215px, 33dvh, 260px);
+  }
+
+  .corridor-legend {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .corridor-legend-chips {
+    flex-wrap: wrap;
+    gap: 4px;
   }
 
   .highway-scroll-viewport {

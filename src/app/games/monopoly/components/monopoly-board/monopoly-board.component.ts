@@ -7,6 +7,7 @@ import { ShellUiService } from '../../../../core/services/shell-ui.service';
 import { TranslateService } from '../../../../core/services/translate.service';
 import { RealDiceComponent } from '../../../../shared/dice/real-dice.component';
 import { TranslatePipe } from '../../../../shared/pipes/translate.pipe';
+import { Monopoly3dBoardComponent } from '../monopoly-3d-board/monopoly-3d-board.component';
 import {
   BOARD_SPACE_MAP,
   COLOR_GROUP_HEX_MAP,
@@ -75,7 +76,7 @@ const SPACE_GRID_MAP: ReadonlyMap<number, GridPosition> = new Map<number, GridPo
 @Component({
   selector: 'app-monopoly-board',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe, RealDiceComponent],
+  imports: [CommonModule, FormsModule, TranslatePipe, RealDiceComponent, Monopoly3dBoardComponent],
   templateUrl: './monopoly-board.component.html',
   styleUrl: './monopoly-board.component.scss',
 })
@@ -92,6 +93,8 @@ export class MonopolyBoardComponent implements OnInit {
   readonly Math = Math;
   readonly BOARD_SPACE_MAP = BOARD_SPACE_MAP;
   readonly isDiceRolling = signal<boolean>(false);
+  readonly board3dTilt = signal<boolean>(true);
+  readonly board3dReady = signal<boolean>(false);
 
   private diceAnimTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -176,6 +179,22 @@ export class MonopolyBoardComponent implements OnInit {
       'grid-row': `${pos.row}`,
       'grid-column': `${pos.col}`,
     };
+  }
+
+  getSpaceEdgeClass(index: number): string {
+    if (index > 0 && index < 10) return 'edge-bottom';
+    if (index > 10 && index < 20) return 'edge-left';
+    if (index > 20 && index < 30) return 'edge-top';
+    if (index > 30 && index < 40) return 'edge-right';
+    return 'edge-corner';
+  }
+
+  toggleBoard3dTilt(): void {
+    this.board3dTilt.set(!this.board3dTilt());
+  }
+
+  onBoard3dReady(ready: boolean): void {
+    this.board3dReady.set(ready);
   }
 
   getGroupColor(group?: ColorGroup): string {

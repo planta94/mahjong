@@ -257,12 +257,22 @@
           >
             🔴 {{ 'PANDEMIC.COLOR_RED' | translate }} (12)
           </button>
+
+          <button
+            type="button"
+            class="region-pill view-3d-map-pill"
+            [class.is-active-pill]="map3dMode()"
+            (click)="toggleMap3dMode()"
+          >
+            {{ map3dMode() ? '🌐 3D Board' : '🗺️ 2D Map' }}
+          </button>
         </div>
 
-        <!-- Interactive SVG World Map -->
+        <!-- Interactive 3D War-Room Board & 2D SVG Map Fallback -->
         <div
           #mapContainer
           class="svg-map-wrapper"
+          [class.is-3d-map-active]="map3dMode() && map3dReady()"
           [class.is-zoomed]="mapZoom() > 1"
           [class.is-panning]="isPanning()"
           (wheel)="onMapWheel($event)"
@@ -272,6 +282,17 @@
           (pointercancel)="onMapPointerUp($event)"
           (pointerleave)="onMapPointerUp($event)"
         >
+          @if (map3dMode()) {
+            <div class="pandemic-3d-overlay" [class.is-visible]="map3dReady()">
+              <app-pandemic-3d-board
+                [view]="v"
+                [selectedCityId]="selectedCityId()"
+                [selectedRegion]="selectedRegion()"
+                (readyChange)="onMap3dReady($event)"
+                (cityClicked)="selectCity($event)"
+              />
+            </div>
+          }
           <svg
             class="pandemic-svg-map"
             [attr.viewBox]="mapViewBox()"
@@ -293,40 +314,45 @@
               </pattern>
             </defs>
 
-            <!-- Map Background with Radar Grid -->
-            <rect width="1000" height="520" fill="#091424" />
+            <!-- Map Background with Radar Grid & Orbital Sweep -->
+            <rect width="1000" height="520" fill="#061222" />
             <rect width="1000" height="520" fill="url(#radarGrid)" />
+            <g class="holo-graticule" aria-hidden="true">
+              <line x1="0" y1="260" x2="1000" y2="260" stroke="rgba(56, 189, 248, 0.1)" stroke-dasharray="6 6" />
+              <circle cx="500" cy="260" r="220" fill="none" stroke="rgba(56, 189, 248, 0.07)" />
+              <circle cx="500" cy="260" r="380" fill="none" stroke="rgba(56, 189, 248, 0.05)" />
+            </g>
 
             <!-- Stylized Continent Vectors Backdrop -->
             <g class="continent-vectors">
               <!-- North America -->
               <path
-                d="M 60 120 L 220 110 L 320 140 L 280 240 L 210 260 L 150 290 L 120 220 L 60 160 Z"
+                d="M 42 135 L 78 102 L 145 96 L 215 104 L 288 92 L 332 118 L 308 164 L 274 188 L 252 226 L 218 242 L 186 278 L 156 286 L 132 252 L 96 226 L 68 188 L 48 162 Z"
                 class="continent-path"
               />
               <!-- South America -->
               <path
-                d="M 180 320 L 270 300 L 330 350 L 310 470 L 240 500 L 200 420 Z"
+                d="M 188 302 L 234 294 L 282 318 L 326 356 L 322 404 L 292 456 L 254 498 L 226 504 L 212 464 L 198 408 L 178 354 Z"
                 class="continent-path"
               />
               <!-- Europe -->
               <path
-                d="M 400 120 L 590 110 L 600 200 L 520 240 L 410 230 L 400 160 Z"
+                d="M 402 172 L 396 142 L 428 112 L 476 96 L 538 98 L 592 114 L 598 168 L 568 202 L 528 224 L 482 222 L 438 214 L 412 198 Z"
                 class="continent-path"
               />
               <!-- Africa -->
               <path
-                d="M 420 250 L 580 250 L 600 370 L 540 480 L 470 480 L 420 340 Z"
+                d="M 418 246 L 474 238 L 536 246 L 584 268 L 606 318 L 588 378 L 556 442 L 518 486 L 482 478 L 462 426 L 444 366 L 408 318 L 406 276 Z"
                 class="continent-path"
               />
               <!-- Asia -->
               <path
-                d="M 610 110 L 930 110 L 950 260 L 840 360 L 710 350 L 610 260 Z"
+                d="M 602 116 L 678 98 L 776 96 L 874 106 L 946 128 L 956 178 L 926 232 L 892 288 L 844 342 L 782 356 L 732 332 L 692 348 L 652 296 L 612 254 L 598 196 Z"
                 class="continent-path"
               />
               <!-- Australia / Oceania -->
               <path
-                d="M 790 410 L 950 400 L 960 500 L 830 510 Z"
+                d="M 796 416 L 854 398 L 918 404 L 956 436 L 948 486 L 898 506 L 832 498 L 792 462 Z"
                 class="continent-path"
               />
             </g>
@@ -412,9 +438,22 @@
                     >🔬</text>
                   }
 
-                  <!-- Disease Cube Indicators -->
+                  <!-- Disease Cube Indicators + 3D Isometric Glowing Cubes -->
                   @if (getTotalCubesOnCity(city.id); as totalCubes) {
                     @if (totalCubes > 0) {
+                      <g class="iso-cubes-ring" aria-hidden="true">
+                        @for (cubeCol of getIsoCubeColors(city.id); track $index; let cIdx = $index) {
+                          <g
+                            class="iso-cube"
+                            [ngClass]="'iso-' + cubeCol"
+                            [attr.transform]="'translate(' + (-14 + cIdx * 8) + ', 9)'"
+                          >
+                            <polygon points="0,-4 4,-2 0,0 -4,-2" class="iso-top" />
+                            <polygon points="-4,-2 0,0 0,4 -4,2" class="iso-left" />
+                            <polygon points="4,-2 0,0 0,4 4,2" class="iso-right" />
+                          </g>
+                        }
+                      </g>
                       <g
                         class="cubes-badge"
                         [class.is-hotspot]="totalCubes >= 3"

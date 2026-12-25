@@ -5,64 +5,87 @@
 }
 
 .dice-pair {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 10px;
+  border-radius: 16px;
+}
+
+.dice-webgl-canvas {
+  position: absolute;
+  inset: -8px -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 16px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.webgl-ready .dice-webgl-canvas {
+  opacity: 1;
+}
+
+.webgl-ready .die-cube {
+  opacity: 0;
 }
 
 .die-cube {
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   padding: 7px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #fffef9 0%, #f4ecd8 58%, #dfd3b6 100%);
-  border: 1px solid rgba(120, 96, 58, 0.45);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #ffffff 0%, #f6efe0 55%, #ded1b2 100%);
+  border: 1px solid rgba(146, 116, 68, 0.52);
+  border-bottom: 4px solid #bfb08e;
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.95),
-    inset 0 -3px 5px rgba(120, 96, 58, 0.28),
-    0 8px 18px rgba(0, 0, 0, 0.48),
-    0 2px 4px rgba(0, 0, 0, 0.32);
+    inset 0 2px 3px rgba(255, 255, 255, 0.96),
+    inset 0 -3px 5px rgba(120, 96, 58, 0.26),
+    0 10px 22px rgba(0, 0, 0, 0.52),
+    0 3px 6px rgba(0, 0, 0, 0.34);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   place-items: center;
-  transform: rotate(-3deg);
-  transition: transform 0.2s ease;
+  transform: perspective(260px) rotateX(10deg) rotateZ(-4deg);
+  transition: transform 0.2s ease, opacity 0.18s ease;
 }
 
 .die-cube.die-second {
-  transform: rotate(4deg);
+  transform: perspective(260px) rotateX(10deg) rotateZ(5deg);
 }
 
 .is-rolling .die-cube {
-  animation: realDiceTumble 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: realDiceTumble 0.44s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .is-rolling .die-second {
-  animation: realDiceTumbleAlt 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: realDiceTumbleAlt 0.44s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes realDiceTumble {
   0% {
-    transform: translateY(-8px) rotate(-26deg) scale(0.92);
+    transform: translateY(-10px) rotate(-28deg) scale(0.92);
   }
   45% {
-    transform: translateY(4px) rotate(18deg) scale(1.06);
+    transform: translateY(4px) rotate(20deg) scale(1.06);
   }
   100% {
-    transform: translateY(0) rotate(-3deg) scale(1);
+    transform: perspective(260px) rotateX(10deg) rotateZ(-4deg) scale(1);
   }
 }
 
 @keyframes realDiceTumbleAlt {
   0% {
-    transform: translateY(-10px) rotate(28deg) scale(0.92);
+    transform: translateY(-12px) rotate(30deg) scale(0.92);
   }
   45% {
-    transform: translateY(3px) rotate(-16deg) scale(1.06);
+    transform: translateY(3px) rotate(-18deg) scale(1.06);
   }
   100% {
-    transform: translateY(0) rotate(4deg) scale(1);
+    transform: perspective(260px) rotateX(10deg) rotateZ(5deg) scale(1);
   }
 }
 
@@ -80,8 +103,8 @@
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #334155 0%, #0f172a 75%);
   box-shadow:
-    inset 0 1.5px 2px rgba(0, 0, 0, 0.55),
-    0 1px 0 rgba(255, 255, 255, 0.8);
+    inset 0 1.5px 2px rgba(0, 0, 0, 0.58),
+    0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .pip-dot.pip-red {
@@ -97,29 +120,31 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 5px;
 }
 
 .dice-sum-pill {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  color: #fde68a;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(253, 230, 138, 0.35);
-  padding: 2px 8px;
+  color: #fef08a;
+  background: rgba(6, 18, 14, 0.72);
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 10px rgba(0, 0, 0, 0.32);
+  padding: 3px 10px;
   border-radius: 999px;
   white-space: nowrap;
 }
 
 .doubles-pill {
   background: linear-gradient(135deg, #ef4444, #b91c1c);
+  border: 1px solid rgba(252, 165, 165, 0.55);
   color: #ffffff;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: 0.71rem;
   font-weight: 800;
   letter-spacing: 0.4px;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.45);
+  box-shadow: 0 3px 10px rgba(239, 68, 68, 0.48);
   white-space: nowrap;
 }
 
@@ -129,6 +154,7 @@
 
 .compact .dice-pair {
   gap: 6px;
+  padding: 2px 4px;
 }
 
 .compact .die-cube {
@@ -136,6 +162,7 @@
   height: 34px;
   padding: 4px;
   border-radius: 8px;
+  border-bottom-width: 2px;
 }
 
 .compact .pip-dot {
@@ -160,18 +187,20 @@
 
 @media (max-width: 768px) {
   .real-dice-widget {
-    gap: 6px;
+    gap: 8px;
   }
 
   .dice-pair {
     gap: 8px;
+    padding: 4px 6px;
   }
 
   .die-cube {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     padding: 5px;
-    border-radius: 9px;
+    border-radius: 10px;
+    border-bottom-width: 3px;
   }
 
   .pip-dot {
@@ -190,12 +219,12 @@
   }
 
   .dice-sum-pill {
-    font-size: 0.68rem;
-    padding: 1px 6px;
+    font-size: 0.69rem;
+    padding: 2px 7px;
   }
 
   .doubles-pill {
     font-size: 0.64rem;
-    padding: 1px 6px;
+    padding: 2px 7px;
   }
 }

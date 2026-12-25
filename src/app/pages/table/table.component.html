@@ -128,8 +128,8 @@
         </div>
       }
 
-      <!-- Center Arena: Compass & All Players' Complete Discard Rivers -->
-      <div class="center-arena">
+      <!-- Center Arena: Full Interactive 3D Mahjong Table (with 2D Classic River Toggle) -->
+      <div class="center-arena" [class.is-3d-table-active]="table3dMode() && table3dReady()">
         <div class="arena-topbar">
           <div class="compass-box">
             <span class="compass-wind">
@@ -144,6 +144,14 @@
               {{ 'TABLE.TURN_LABEL' | translate }}
               <strong class="turn-name">{{ seatName(view.turnSeat) }}</strong>
             </span>
+            <button
+              type="button"
+              class="view-3d-pill"
+              [class.is-3d]="table3dMode()"
+              (click)="toggleTable3dMode()"
+            >
+              {{ table3dMode() ? '3D Table' : '2D River' }}
+            </button>
           </div>
           @if (latestLog(); as logText) {
             <div class="log-strip">{{ logText }}</div>
@@ -180,7 +188,25 @@
         }
 
         @let pool = discardPool();
-        <div class="discard-pool">
+        @if (table3dMode()) {
+          <div class="mahjong-3d-stage" [class.is-visible]="table3dReady()">
+            <app-mahjong-3d-table
+              [activeDir]="activeCompassDir()"
+              [roundWindGlyph]="windAt(view.roundWind)"
+              [wallCount]="view.wallCount"
+              [isThreePlayer]="layout.top === null"
+              [topPlayer]="layout.top !== null ? playerAt(layout.top) : null"
+              [leftPlayer]="playerAt(layout.left)"
+              [rightPlayer]="playerAt(layout.right)"
+              [selfPlayer]="me"
+              [discardPool]="pool"
+              [lastDiscardId]="view.lastDiscard?.tileId ?? null"
+              (readyChange)="onTable3dReady($event)"
+            />
+          </div>
+        }
+
+        <div class="discard-pool" [class.is-hidden-by-3d]="table3dMode() && table3dReady()">
           <div class="river-label">
             <span>{{ 'TABLE.RIVER_SUFFIX' | translate }}</span>
             <span class="river-count">{{ pool.length }}</span>
@@ -279,7 +305,10 @@
 
           <!-- Always-Available Action Bar (Manual Tile Selection + Wrong-Call Penalty) -->
           @if (view.phase !== 'handOver') {
-            <div class="action-bar">
+            <div
+              class="action-bar"
+              [class.claim-alert]="legal !== null && (legal.phase === 'claim' || legal.phase === 'robKong')"
+            >
               @if (legal && (legal.phase === 'claim' || legal.phase === 'robKong')) {
                 <span class="claim-prompt">
                   {{ seatName(legal.fromSeat) }}
@@ -290,7 +319,7 @@
 
               <button
                 type="button"
-                class="btn btn-jade"
+                class="btn btn-jade call-seal-btn"
                 [class.active-call]="selMode === 'chow'"
                 (click)="startSelection('chow')"
               >
@@ -299,7 +328,7 @@
 
               <button
                 type="button"
-                class="btn btn-gold"
+                class="btn btn-gold call-seal-btn"
                 [class.active-call]="selMode === 'pong'"
                 (click)="startSelection('pong')"
               >
@@ -308,7 +337,7 @@
 
               <button
                 type="button"
-                class="btn btn-jade"
+                class="btn btn-jade call-seal-btn"
                 [class.active-call]="selMode === 'kong'"
                 (click)="startSelection('kong')"
               >
@@ -318,29 +347,29 @@
               @if (view.mode === '3p') {
                 <button
                   type="button"
-                  class="btn btn-gold"
+                  class="btn btn-gold call-seal-btn"
                   [class.active-call]="selMode === 'exposeFly'"
                   (click)="startSelection('exposeFly')"
                 >
-                  ✨ {{ 'TABLE.BTN_FLY' | translate }}
+                  {{ 'TABLE.BTN_FLY' | translate }}
                 </button>
 
                 <button
                   type="button"
-                  class="btn btn-jade"
+                  class="btn btn-jade call-seal-btn"
                   [class.active-call]="selMode === 'retrieveFly'"
                   (click)="startSelection('retrieveFly')"
                 >
-                  🔄 {{ 'TABLE.BTN_RETRIEVE_FLY' | translate }}
+                  {{ 'TABLE.BTN_RETRIEVE_FLY' | translate }}
                 </button>
               }
 
               <button
                 type="button"
-                class="btn btn-crimson"
+                class="btn btn-crimson call-seal-btn seal-hu-btn"
                 (click)="declareWin()"
               >
-                🎉 {{ 'TABLE.BTN_HU' | translate }}
+                {{ 'TABLE.BTN_HU' | translate }}
               </button>
 
               @if (legal && (legal.phase === 'claim' || legal.phase === 'robKong')) {

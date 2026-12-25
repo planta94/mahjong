@@ -2,12 +2,13 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { GameId } from '../../core/models/party.model';
+import { GameId, ShellGameId } from '../../core/models/party.model';
 import { GameSessionManagerService } from '../../core/services/game-session-manager.service';
 import { parseUniversalRoomCode } from '../../core/services/p2p-room.transport';
 import { ShellUiService } from '../../core/services/shell-ui.service';
 import { TranslateService } from '../../core/services/translate.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { Pavilion3dShowcaseComponent } from '../../shared/three/pavilion-3d-showcase.component';
 
 export interface GameTileMeta {
   readonly id: GameId;
@@ -92,7 +93,7 @@ const GAME_TILE_MAP: ReadonlyMap<GameId, GameTileMeta> = new Map(
 @Component({
   selector: 'app-hub',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, Pavilion3dShowcaseComponent],
   templateUrl: './hub.component.html',
   styleUrl: './hub.component.scss',
 })
@@ -109,6 +110,7 @@ export class HubComponent implements OnInit {
   readonly isEditingNickname = signal<boolean>(false);
   readonly joinError = signal<string | null>(null);
   readonly selectedGame = signal<GameId | null>(null);
+  readonly previewGame = signal<ShellGameId>('hub');
 
   readonly selectedGameMeta = computed<GameTileMeta | null>(() => {
     const id = this.selectedGame();
@@ -138,6 +140,14 @@ export class HubComponent implements OnInit {
 
     // Visiting homepage directly terminates any active in-memory game sessions
     this.gameManager.killAllActiveSessions();
+  }
+
+  onCardHover(game: GameId): void {
+    this.previewGame.set(game);
+  }
+
+  onShowcaseThemeSelect(game: GameId): void {
+    this.previewGame.set(game);
   }
 
   onRoomCodeChange(val: string): void {
@@ -190,6 +200,7 @@ export class HubComponent implements OnInit {
 
   openGameDetail(game: GameId): void {
     this.shellUi.playSfx('click');
+    this.previewGame.set(game);
     this.selectedGame.set(game);
   }
 

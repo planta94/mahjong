@@ -2,10 +2,13 @@
   class="real-dice-widget"
   [class.compact]="compact()"
   [class.is-rolling]="rolling()"
+  [class.webgl-ready]="webglReady()"
   role="img"
   [attr.aria-label]="dieOne() + ' + ' + dieTwo()"
 >
-  <div class="dice-pair">
+  <div class="dice-pair" (pointermove)="onPointerMove($event)" (pointerleave)="onPointerLeave()">
+    <canvas #diceCanvas class="dice-webgl-canvas" aria-hidden="true"></canvas>
+
     @for (face of [dieOne(), dieTwo()]; track $index) {
       <div
         class="die-cube"

@@ -5,13 +5,14 @@ import { MahjongSessionService } from '../../core/services/mahjong-session.servi
 import { tileSpec, windLabel } from '../../core/utils/tiles.util';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { TileComponent } from '../../shared/tile/tile.component';
+import { Mahjong3dTableComponent, MahjongSeatDir } from './mahjong-3d-table.component';
 
 export type SelectionMode = 'chow' | 'pong' | 'kong' | 'exposeFly' | 'retrieveFly';
 
 @Component({
   selector: 'app-table',
   standalone: true,
-  imports: [TileComponent, TranslatePipe],
+  imports: [TileComponent, TranslatePipe, Mahjong3dTableComponent],
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
 })
@@ -21,6 +22,8 @@ export class TableComponent implements OnInit {
 
   readonly selectionMode = signal<SelectionMode | null>(null);
   readonly selectedTileIds = signal<string[]>([]);
+  readonly table3dMode = signal<boolean>(true);
+  readonly table3dReady = signal<boolean>(false);
   private lastContextKey = '';
 
   constructor() {
@@ -50,6 +53,16 @@ export class TableComponent implements OnInit {
       top: n === 4 ? (me + 2) % 4 : null,
       left: n === 4 ? (me + 3) % 4 : (me + 2) % 3,
     };
+  });
+
+  readonly activeCompassDir = computed<MahjongSeatDir>(() => {
+    const view = this.session.snapshot()?.view;
+    const layout = this.seatLayout();
+    if (!view || !layout) return 'bottom';
+    if (view.turnSeat === layout.right) return 'right';
+    if (layout.top !== null && view.turnSeat === layout.top) return 'top';
+    if (view.turnSeat === layout.left) return 'left';
+    return 'bottom';
   });
 
   readonly discardPool = computed<readonly string[]>(() => {
@@ -176,6 +189,14 @@ export class TableComponent implements OnInit {
 
   backPlaceholders(count: number): number[] {
     return Array.from({ length: count }, (_, i) => i);
+  }
+
+  toggleTable3dMode(): void {
+    this.table3dMode.set(!this.table3dMode());
+  }
+
+  onTable3dReady(ready: boolean): void {
+    this.table3dReady.set(ready);
   }
 
   isLastPoolDiscard(tileId: string, dIdx: number, totalLen: number): boolean {

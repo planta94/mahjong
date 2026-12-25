@@ -1,0 +1,81 @@
+<div
+  class="showcase-3d-shell"
+  [class.is-compact]="compact()"
+  [class.webgl-ready]="webglReady()"
+  [attr.data-scene]="activeTheme()"
+>
+  <div
+    #stageViewport
+    class="showcase-viewport"
+    role="img"
+    [attr.aria-label]="'HUB.STAGE_3D_BADGE' | translate"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp()"
+    (pointerleave)="onPointerLeave()"
+    (click)="onStageTap()"
+  >
+    <canvas #stageCanvas class="showcase-canvas" aria-hidden="true"></canvas>
+
+    @if (!webglReady()) {
+      <div class="showcase-fallback" aria-hidden="true">
+        <div class="fallback-orb"></div>
+        <div class="fallback-plinth">
+          @switch (activeTheme()) {
+            @case ('monopoly') {
+              <span class="fallback-piece piece-gold">🏨</span>
+              <span class="fallback-piece piece-main">🎲</span>
+              <span class="fallback-piece piece-emerald">🏠</span>
+            }
+            @case ('avalon') {
+              <span class="fallback-piece piece-crimson">🗡️</span>
+              <span class="fallback-piece piece-main">🏆</span>
+              <span class="fallback-piece piece-gold">🛡️</span>
+            }
+            @case ('pandemic') {
+              <span class="fallback-piece piece-cyan">🧪</span>
+              <span class="fallback-piece piece-main">🌐</span>
+              <span class="fallback-piece piece-emerald">🔬</span>
+            }
+            @case ('balik-kampung') {
+              <span class="fallback-piece piece-emerald">🛣️</span>
+              <span class="fallback-piece piece-main">🚗</span>
+              <span class="fallback-piece piece-gold">⚡</span>
+            }
+            @default {
+              <span class="fallback-tile tile-left">中</span>
+              <span class="fallback-tile tile-center">發</span>
+              <span class="fallback-tile tile-right">飛</span>
+            }
+          }
+        </div>
+      </div>
+    }
+
+    <div class="showcase-hud-top" aria-hidden="true">
+      <span class="stage-live-pill">
+        <span class="stage-dot"></span>
+        {{ 'HUB.STAGE_3D_BADGE' | translate }}
+      </span>
+      @if (!compact()) {
+        <span class="stage-hint-pill">{{ 'HUB.STAGE_3D_HINT' | translate }}</span>
+      }
+    </div>
+  </div>
+
+  @if (showSwitcher() && !compact()) {
+    <div class="showcase-switcher" role="group" aria-label="3D Diorama Preview">
+      @for (tab of dioramaTabs; track tab.id) {
+        <button
+          type="button"
+          class="diorama-tab-btn"
+          [class.is-active]="activeTheme() === tab.id || (activeTheme() === 'hub' && tab.id === 'mahjong' && !manualTheme())"
+          (click)="selectTab(tab.id)"
+        >
+          <span class="tab-dot" [ngClass]="'dot-' + tab.id"></span>
+          <span class="tab-label">{{ tab.labelKey | translate }}</span>
+        </button>
+      }
+    </div>
+  }
+</div>

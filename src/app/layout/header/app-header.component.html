@@ -126,8 +126,8 @@
       <button
         type="button"
         class="btn icon-action-btn hub-btn"
-        [attr.aria-label]="translate.currentLang() === 'zh' ? '游戏大厅' : 'All Games'"
-        [attr.title]="translate.currentLang() === 'zh' ? '游戏大厅' : 'All Games'"
+        [attr.aria-label]="'HEADER.ALL_GAMES' | translate"
+        [attr.title]="'HEADER.ALL_GAMES' | translate"
         (click)="switchToHub()"
       >
         <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -136,7 +136,7 @@
           <rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.1" />
           <rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.1" />
         </svg>
-        <span class="action-label">{{ translate.currentLang() === 'zh' ? '游戏大厅' : 'All Games' }}</span>
+        <span class="action-label">{{ 'HEADER.ALL_GAMES' | translate }}</span>
       </button>
     }
 
@@ -233,15 +233,15 @@
       <button
         type="button"
         class="btn icon-action-btn leave-btn"
-        [attr.aria-label]="gameManager.hasStartedMatch() ? (translate.currentLang() === 'zh' ? '退出对局' : 'Exit Match') : (translate.currentLang() === 'zh' ? '退出房间' : 'Leave Room')"
-        [attr.title]="gameManager.hasStartedMatch() ? (translate.currentLang() === 'zh' ? '退出对局' : 'Exit Match') : (translate.currentLang() === 'zh' ? '退出房间' : 'Leave Room')"
+        [attr.aria-label]="(gameManager.hasStartedMatch() ? 'HEADER.EXIT_MATCH' : 'HEADER.LEAVE_ROOM_SHORT') | translate"
+        [attr.title]="(gameManager.hasStartedMatch() ? 'HEADER.EXIT_MATCH' : 'HEADER.LEAVE_ROOM_SHORT') | translate"
         (click)="onLeaveClick()"
       >
         <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M16 17l5-5-5-5M21 12H9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span class="action-label">
-          {{ gameManager.hasStartedMatch() ? (translate.currentLang() === 'zh' ? '退出对局' : 'Exit Match') : (translate.currentLang() === 'zh' ? '退出房间' : 'Leave Room') }}
+          {{ (gameManager.hasStartedMatch() ? 'HEADER.EXIT_MATCH' : 'HEADER.LEAVE_ROOM_SHORT') | translate }}
         </span>
       </button>
     }

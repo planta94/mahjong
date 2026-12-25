@@ -1,6 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TranslateService } from '../../core/services/translate.service';
+import * as THREE_KIT from '../three/three-kit';
+import {
+  THREE_KIT_LOADER,
+  THREE_RENDERER_FACTORY,
+  ThreeLikeRenderer,
+} from '../three/three-renderer.token';
 import { RealDiceComponent } from './real-dice.component';
 
 describe('RealDiceComponent', () => {
@@ -156,5 +162,102 @@ describe('RealDiceComponent', () => {
     expect(comp.hasPip(6, 4)).toBe(true);
     mapGetSpy.mockRestore();
     expect(comp.hasPip(6, 4)).toBe(false);
+  });
+
+  it('initializes Three.js 3D dice renderer, animates multi-axis tumble, handles pointer tilt, and disposes cleanly', async () => {
+    let renderCalls = 0;
+    let disposeCalls = 0;
+    const mockRenderer: ThreeLikeRenderer = {
+      setSize(): void {},
+      setPixelRatio(): void {},
+      render(): void {
+        renderCalls += 1;
+      },
+      dispose(): void {
+        disposeCalls += 1;
+      },
+    };
+
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
+      () =>
+        ({
+          createLinearGradient: () => ({ addColorStop: () => undefined }),
+          fillRect: () => undefined,
+          strokeRect: () => undefined,
+          beginPath: () => undefined,
+          arc: () => undefined,
+          fill: () => undefined,
+          fillStyle: '',
+          strokeStyle: '',
+          lineWidth: 1,
+        }) as unknown as CanvasRenderingContext2D
+    );
+
+    const rafQueue: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb: FrameRequestCallback) => {
+      rafQueue.push(cb);
+      return rafQueue.length;
+    });
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => undefined);
+
+    await TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [RealDiceComponent],
+      providers: [
+        { provide: THREE_KIT_LOADER, useValue: () => THREE_KIT },
+        { provide: THREE_RENDERER_FACTORY, useValue: () => mockRenderer },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(RealDiceComponent);
+    fixture.componentRef.setInput('values', [2, 5]);
+    fixture.detectChanges();
+
+    const comp = fixture.componentInstance;
+    const host = fixture.nativeElement as HTMLElement;
+    expect(comp.webglReady()).toBe(true);
+    expect(host.querySelector('.real-dice-widget')?.classList.contains('webgl-ready')).toBe(true);
+    expect(renderCalls).toBeGreaterThan(0);
+
+    // Trigger tumble roll and drain all 26 frames until dice settle at 0 FPS rest
+    fixture.componentRef.setInput('values', [4, 6]);
+    fixture.componentRef.setInput('rolling', true);
+    fixture.detectChanges();
+
+    let drainedFrames = 0;
+    while (rafQueue.length > 0 && drainedFrames < 40) {
+      const next = rafQueue.shift();
+      if (next) {
+        next(16 * (drainedFrames + 1));
+        drainedFrames += 1;
+      }
+    }
+    expect(drainedFrames).toBeGreaterThanOrEqual(26);
+    expect(rafQueue.length).toBe(0);
+
+    // Pointer hover tilt & leave render single frames on demand at rest
+    const dicePair = host.querySelector('.dice-pair') as HTMLElement;
+    vi.spyOn(dicePair, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 140,
+      height: 64,
+      right: 140,
+      bottom: 64,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+    const beforeHoverRenders = renderCalls;
+    comp.onPointerMove({
+      clientX: 100,
+      clientY: 20,
+      currentTarget: dicePair,
+    } as unknown as PointerEvent);
+    comp.onPointerLeave();
+    expect(renderCalls).toBe(beforeHoverRenders + 2);
+
+    fixture.destroy();
+    expect(disposeCalls).toBe(1);
   });
 });

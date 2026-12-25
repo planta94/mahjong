@@ -14,6 +14,7 @@ import { Router } from '@angular/router';
 import { TranslateService } from '../../../../core/services/translate.service';
 import { ShellUiService } from '../../../../core/services/shell-ui.service';
 import { TranslatePipe } from '../../../../shared/pipes/translate.pipe';
+import { BalikKampung3dHighwayComponent } from '../balik-kampung-3d-highway/balik-kampung-3d-highway.component';
 import {
   ACTION_CARD_MAP,
   ACTION_CARD_META_LIST,
@@ -68,7 +69,7 @@ export interface ConvoyCeremonyItem {
 @Component({
   selector: 'app-balik-kampung-board',
   standalone: true,
-  imports: [CommonModule, TranslatePipe],
+  imports: [CommonModule, TranslatePipe, BalikKampung3dHighwayComponent],
   templateUrl: './balik-kampung-board.component.html',
   styleUrl: './balik-kampung-board.component.scss',
 })
@@ -94,6 +95,16 @@ export class BalikKampungBoardComponent implements OnInit {
   readonly hoveredOptionId = signal<string | null>(null);
   readonly activeHudWidget = signal<'NONE' | 'STANDINGS' | 'RADIO'>('NONE');
   readonly trackPanOffset = signal<number>(0);
+  readonly highway3dMode = signal<boolean>(true);
+  readonly highway3dReady = signal<boolean>(false);
+
+  toggleHighway3dMode(): void {
+    this.highway3dMode.set(!this.highway3dMode());
+  }
+
+  onHighway3dReady(ready: boolean): void {
+    this.highway3dReady.set(ready);
+  }
 
   // Step-by-step car driving animation state
   readonly animatedCarPositions = signal<ReadonlyMap<number, TrackPosition>>(new Map());

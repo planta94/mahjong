@@ -1,288 +1,343 @@
 <div class="avalon-table-container">
   @if (currentView(); as view) {
-    <!-- Top Quest & Vote Status Board -->
-    <div class="quest-board-card">
-      <div class="quest-track-header">
-        <div class="quest-track-title">
-          <span class="pavilion-tag">🏰 {{ 'AVALON.NAME' | translate }}</span>
-          <h2>{{ 'AVALON.TABLE.QUEST_TITLE' | translate: { num: view.currentQuest, teamSize: view.legalActions.requiredTeamSize } }}</h2>
-        </div>
-
-        <div class="quest-slots-row">
-          @for (qNum of [1, 2, 3, 4, 5]; track qNum) {
-            <div
-              class="quest-slot-pill"
-              [class.status-success]="getQuestStatus(qNum) === 'success'"
-              [class.status-fail]="getQuestStatus(qNum) === 'fail'"
-              [class.status-current]="getQuestStatus(qNum) === 'current'"
-            >
-              <div class="quest-slot-num">{{ 'AVALON.UI.QUEST_SHORT' | translate: { num: qNum } }}</div>
-              <div class="quest-slot-req">{{ getQuestSize(qNum) }} ⚔️</div>
-              @if (qNum === 4 && view.numPlayers >= 7) {
-                <span class="two-fails-badge">{{ 'AVALON.UI.TWO_FAILS_SHORT' | translate }}</span>
-              }
-              <div class="quest-slot-result">
-                @if (getQuestStatus(qNum) === 'success') {
-                  <span class="icon-win">🛡️ {{ 'AVALON.UI.STATUS_PASS' | translate }}</span>
-                } @else if (getQuestStatus(qNum) === 'fail') {
-                  <span class="icon-fail">💀 {{ 'AVALON.UI.STATUS_FAIL' | translate }}</span>
-                } @else if (getQuestStatus(qNum) === 'current') {
-                  <span class="icon-active">⏳ {{ 'AVALON.UI.STATUS_ACTIVE' | translate }}</span>
-                } @else {
-                  <span class="icon-idle">⚪</span>
-                }
-              </div>
-            </div>
-          }
-        </div>
-      </div>
-
-      <!-- Vote Track / Hammer Tracker -->
-      <div class="vote-track-container" [class.hammer-active]="view.voteTrack === 4">
-        <div class="vote-track-label">
-          <span>{{ 'AVALON.TABLE.VOTE_TRACK' | translate: { count: view.voteTrack } }}</span>
-          @if (view.voteTrack === 4) {
-            <span class="hammer-badge-text">⚠️ {{ 'AVALON.TABLE.HAMMER_WARNING' | translate }}</span>
-          }
-        </div>
-
-        <div class="vote-track-steps">
-          @for (step of [0, 1, 2, 3, 4]; track step) {
-            <div
-              class="vote-step-slot"
-              [class.is-filled]="view.voteTrack > step"
-              [class.is-current]="view.voteTrack === step"
-              [class.is-hammer]="step === 4"
-            >
-              <span class="step-num">{{ step + 1 }}</span>
-              @if (step === 4) {
-                <span class="hammer-icon">🔨</span>
-              }
-            </div>
-          }
-        </div>
-      </div>
-    </div>
-
-    <!-- Privacy Shield / Role Knowledge Section -->
-    <div class="privacy-shield-card">
-      <div class="shield-header">
-        <div class="shield-header-left">
-          <span class="shield-badge">🛡️ {{ 'AVALON.TABLE.PRIVACY_SHIELD_PROMPT' | translate }}</span>
-          <p class="shield-subtext">{{ 'AVALON.UI.VERBAL_SUBTEXT' | translate }}</p>
-        </div>
-
-        <button
-          type="button"
-          class="btn btn-sm"
-          [class.btn-gold]="session.privacyShieldRevealed()"
-          (click)="session.togglePrivacyShield()"
-        >
-          👁️ {{ session.privacyShieldRevealed() ? ('AVALON.TABLE.SECRET_REVEALED' | translate) : ('AVALON.TABLE.SECRET_CONCEALED' | translate) }}
-        </button>
-      </div>
-
-      <div
-        class="shield-viewport"
-        (pointerdown)="session.setPrivacyShield(true)"
-        (pointerup)="session.setPrivacyShield(false)"
-        (pointerleave)="session.setPrivacyShield(false)"
-      >
-        @if (session.privacyShieldRevealed()) {
-          <div class="revealed-role-content">
-            <div class="role-badge-chip" [class.badge-good]="view.myLoyalty === 'good'" [class.badge-evil]="view.myLoyalty === 'evil'">
-              <span class="loyalty-icon">{{ view.myLoyalty === 'good' ? '👑' : '🗡️' }}</span>
-              <span class="role-title-text">{{ (myRoleMeta()?.nameKey ?? view.myRole ?? '') | translate }}</span>
-              <span class="loyalty-tag">
-                ({{ (view.myLoyalty === 'good' ? 'AVALON.UI.LOYAL_TO_ARTHUR' : 'AVALON.UI.MINION_OF_MORDRED') | translate }})
+    <div class="avalon-arena-grid">
+      <!-- Left Main Stage: 360° Circular Arthurian Round Table + Live 3D Holy Grail Sanctum + Action Dock -->
+      <div class="avalon-left-stage">
+        <div class="round-table-section">
+          <div class="round-table-header">
+            <h3 class="section-title">{{ 'AVALON.UI.ROUND_TABLE_TITLE' | translate }}</h3>
+            <div class="round-table-header-right">
+              <button
+                type="button"
+                class="view-3d-pill"
+                [class.is-3d]="board3dMode()"
+                (click)="toggleBoard3dMode()"
+              >
+                {{ board3dMode() ? '3D Sanctum' : '2D Ring' }}
+              </button>
+              <span class="leader-indicator">
+                👑 {{ 'AVALON.TABLE.LEADER' | translate: { name: getPlayerName(view.currentLeader) } }}
               </span>
             </div>
-
-            <p class="role-desc-text">{{ myRoleMeta()?.descKey ?? '' | translate }}</p>
-
-            <div class="night-vision-summary">
-              <h4 class="night-vision-title">{{ 'AVALON.UI.NIGHT_VISION_TITLE' | translate }}</h4>
-              <div class="night-vision-chips">
-                @for (pl of view.players; track pl.seat) {
-                  @if (pl.seat !== view.viewerSeat) {
-                    <div class="nv-chip" [ngClass]="getClueBadgeClass(view.nightVision.get(pl.seat))">
-                      <span class="nv-player-name">{{ pl.name }}:</span>
-                      <span class="nv-clue-label">{{ getClueBadgeText(view.nightVision.get(pl.seat)) }}</span>
-                    </div>
-                  }
-                }
-              </div>
-            </div>
-
-            @if (view.privateLadyResult; as ladyRes) {
-              <div class="lady-private-box">
-                <span class="lady-box-badge">🌊 {{ 'AVALON.UI.LADY_INTEL_BADGE' | translate }}</span>
-                <p>
-                  <strong>{{ getPlayerName(ladyRes.targetSeat) }}</strong>:
-                  <strong [class.pos-delta]="ladyRes.loyalty === 'good'" [class.neg-delta]="ladyRes.loyalty === 'evil'">
-                    {{ ladyRes.loyalty === 'good' ? ('AVALON.TABLE.LADY_RESULT_GOOD' | translate) : ('AVALON.TABLE.LADY_RESULT_EVIL' | translate) }}
-                  </strong>
-                </p>
-              </div>
-            }
           </div>
-        } @else {
-          <div class="concealed-prompt">
-            <span class="crest-icon">🛡️</span>
-            <p class="prompt-instruction">{{ 'AVALON.TABLE.PRIVACY_SHIELD_PROMPT' | translate }}</p>
-            <span class="prompt-hint">{{ 'AVALON.UI.HOLD_TO_PEEK_HINT' | translate }}</span>
-          </div>
-        }
-      </div>
-    </div>
 
-    <!-- Round Table Knights Grid -->
-    <div class="round-table-section">
-      <div class="round-table-header">
-        <h3 class="section-title">{{ 'AVALON.UI.ROUND_TABLE_TITLE' | translate }}</h3>
-        <span class="leader-indicator">
-          👑 {{ 'AVALON.TABLE.LEADER' | translate: { name: getPlayerName(view.currentLeader) } }}
-        </span>
-      </div>
-
-      <div class="knights-grid">
-        @for (pl of view.players; track pl.seat) {
-          <div
-            class="knight-card"
-            [class.is-leader]="pl.isLeader"
-            [class.is-proposed]="pl.onProposedTeam || selectedTeamSeats().includes(pl.seat)"
-            [class.is-me]="pl.seat === view.viewerSeat"
-            [class.has-lady]="pl.hasLadyToken"
-            (click)="toggleSeatForTeam(pl.seat)"
-          >
-            <div class="knight-card-top">
-              <span class="knight-seat">#{{ pl.seat + 1 }}</span>
-              <div class="knight-badges">
-                @if (pl.isLeader) {
-                  <span class="badge-crown">👑</span>
-                }
-                @if (pl.hasLadyToken) {
-                  <span class="badge-lady">🌊</span>
-                }
-                @if (pl.onProposedTeam || selectedTeamSeats().includes(pl.seat)) {
-                  <span class="badge-team">⚔️</span>
-                }
-              </div>
-            </div>
-
-            <div class="knight-avatar">
-              <span class="avatar-sym">{{ pl.isBot ? '🤖' : '👤' }}</span>
-            </div>
-
-            <div class="knight-name">{{ pl.name }}</div>
-
-            @if (session.privacyShieldRevealed() && pl.seat !== view.viewerSeat) {
-              <div class="knight-clue-pill" [ngClass]="getClueBadgeClass(view.nightVision.get(pl.seat))">
-                {{ getClueBadgeText(view.nightVision.get(pl.seat)) }}
-              </div>
-            }
-
-            @if (view.legalActions.canPropose) {
-              <div class="select-checkbox">
-                <input
-                  type="checkbox"
-                  [checked]="selectedTeamSeats().includes(pl.seat)"
-                  (click)="$event.stopPropagation(); toggleSeatForTeam(pl.seat)"
+          <div class="round-table-arena" [class.is-3d-active]="board3dMode() && board3dReady()">
+            @if (board3dMode()) {
+              <div class="avalon-3d-stage" [class.is-visible]="board3dReady()">
+                <app-avalon-3d-board
+                  [view]="view"
+                  [selectedSeats]="selectedTeamSeats()"
+                  [questStates]="questStatesList()"
+                  (readyChange)="onBoard3dReady($event)"
+                  (seatClicked)="toggleSeatForTeam($event)"
                 />
               </div>
             }
+
+            <div class="round-table-surface" aria-hidden="true">
+              <div class="round-table-inner-ring"></div>
+            </div>
+
+            <div class="knights-grid" [attr.data-count]="view.players.length">
+              @for (pl of view.players; track pl.seat; let idx = $index) {
+                <div
+                  class="knight-card"
+                  [class.is-leader]="pl.isLeader"
+                  [class.is-proposed]="pl.onProposedTeam || selectedTeamSeats().includes(pl.seat)"
+                  [class.is-me]="pl.seat === view.viewerSeat"
+                  [class.has-lady]="pl.hasLadyToken"
+                  [ngStyle]="getKnightRingStyle(idx, view.players.length)"
+                  (click)="toggleSeatForTeam(pl.seat)"
+                >
+                  <div class="knight-card-top">
+                    <span class="knight-seat">#{{ pl.seat + 1 }}</span>
+                    <div class="knight-badges">
+                      @if (pl.isLeader) {
+                        <span class="badge-crown">👑</span>
+                      }
+                      @if (pl.hasLadyToken) {
+                        <span class="badge-lady">🌊</span>
+                      }
+                      @if (pl.onProposedTeam || selectedTeamSeats().includes(pl.seat)) {
+                        <span class="badge-team">⚔️</span>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="knight-avatar" [class.avatar-bot]="pl.isBot">
+                    @if (pl.isBot) {
+                      <svg viewBox="0 0 36 36" class="knight-helm-svg" aria-hidden="true">
+                        <path d="M10 15 C10 8 26 8 26 15 L28 28 H8 Z" fill="#64748b" stroke="#cbd5e1" stroke-width="1.6" />
+                        <rect x="12" y="16" width="12" height="4" rx="1.5" fill="#0f172a" />
+                        <circle cx="15" cy="18" r="1.3" fill="#38bdf8" />
+                        <circle cx="21" cy="18" r="1.3" fill="#38bdf8" />
+                        <line x1="18" y1="6" x2="18" y2="11" stroke="#facc15" stroke-width="2" />
+                      </svg>
+                    } @else {
+                      <svg viewBox="0 0 36 36" class="knight-helm-svg" aria-hidden="true">
+                        <path d="M18 4 C22 4 25 7 24 10 C21 9 16 9 14 10 C13 7 15 4 18 4 Z" fill="#dc2626" />
+                        <path d="M10 16 C10 9 26 9 26 16 L27 28 L18 31 L9 28 Z" fill="#e2e8f0" stroke="#eab308" stroke-width="1.6" />
+                        <path d="M13 18 H23 L21 21 H15 Z" fill="#0f172a" />
+                        <line x1="18" y1="18" x2="18" y2="29" stroke="#eab308" stroke-width="1.6" />
+                      </svg>
+                    }
+                  </div>
+
+                  <div class="knight-name">{{ pl.name }}</div>
+
+                  @if (session.privacyShieldRevealed() && pl.seat !== view.viewerSeat) {
+                    <div class="knight-clue-pill" [ngClass]="getClueBadgeClass(view.nightVision.get(pl.seat))">
+                      {{ getClueBadgeText(view.nightVision.get(pl.seat)) }}
+                    </div>
+                  }
+
+                  @if (view.legalActions.canPropose) {
+                    <div class="select-checkbox">
+                      <input
+                        type="checkbox"
+                        [checked]="selectedTeamSeats().includes(pl.seat)"
+                        (click)="$event.stopPropagation(); toggleSeatForTeam(pl.seat)"
+                      />
+                    </div>
+                  }
+                </div>
+              }
+            </div>
           </div>
-        }
-      </div>
-    </div>
-
-    <!-- Active Action Panel -->
-    <div class="action-dock-card">
-      @if (view.legalActions.canPropose) {
-        <div class="action-bar-group">
-          <p class="action-tip">
-            {{ 'AVALON.UI.LEADER_TIP' | translate: { req: view.legalActions.requiredTeamSize, quest: view.currentQuest } }}
-          </p>
-          <button
-            type="button"
-            class="btn btn-crimson btn-lg"
-            [disabled]="selectedTeamSeats().length !== view.legalActions.requiredTeamSize"
-            (click)="proposeSelectedTeam()"
-          >
-            ⚔️ {{ 'AVALON.TABLE.PROPOSE_TEAM_BTN' | translate: { current: selectedTeamSeats().length, required: view.legalActions.requiredTeamSize } }}
-          </button>
         </div>
-      }
 
-      @if (view.phase === 'team_voting') {
-        <div class="action-bar-group">
-          <div class="proposal-info-box">
-            <h4>{{ 'AVALON.UI.NOMINATED_TEAM' | translate }}</h4>
-            <div class="team-chips">
-              @for (seat of view.proposedTeam; track seat) {
-                <span class="nominee-chip">⚔️ {{ getPlayerName(seat) }}</span>
+        <!-- Active Action Panel -->
+        <div class="action-dock-card">
+          @if (view.legalActions.canPropose) {
+            <div class="action-bar-group">
+              <p class="action-tip">
+                {{ 'AVALON.UI.LEADER_TIP' | translate: { req: view.legalActions.requiredTeamSize, quest: view.currentQuest } }}
+              </p>
+              <button
+                type="button"
+                class="btn btn-crimson btn-lg"
+                [disabled]="selectedTeamSeats().length !== view.legalActions.requiredTeamSize"
+                (click)="proposeSelectedTeam()"
+              >
+                ⚔️ {{ 'AVALON.TABLE.PROPOSE_TEAM_BTN' | translate: { current: selectedTeamSeats().length, required: view.legalActions.requiredTeamSize } }}
+              </button>
+            </div>
+          }
+
+          @if (view.phase === 'team_voting') {
+            <div class="action-bar-group">
+              <div class="proposal-info-box">
+                <h4>{{ 'AVALON.UI.NOMINATED_TEAM' | translate }}</h4>
+                <div class="team-chips">
+                  @for (seat of view.proposedTeam; track seat) {
+                    <span class="nominee-chip">⚔️ {{ getPlayerName(seat) }}</span>
+                  }
+                </div>
+              </div>
+
+              @if (view.legalActions.canVote) {
+                <p class="action-tip">{{ 'AVALON.UI.CAST_OPEN_VOTE_TIP' | translate }}</p>
+                <div class="vote-action-buttons">
+                  <button type="button" class="btn btn-gold btn-lg" (click)="castVote('approve')">
+                    🛡️ {{ 'AVALON.TABLE.APPROVE' | translate }}
+                  </button>
+                  <button type="button" class="btn btn-crimson btn-lg" (click)="castVote('reject')">
+                    🗡️ {{ 'AVALON.TABLE.REJECT' | translate }}
+                  </button>
+                </div>
+              } @else if (view.legalActions.hasVoted) {
+                <div class="voted-waiting-box">
+                  <span class="spinner-icon">⏳</span>
+                  <span>{{ 'AVALON.UI.VOTE_REGISTERED_WAIT' | translate }}</span>
+                </div>
+              }
+            </div>
+          }
+
+          @if (view.phase === 'quest_execution') {
+            <div class="action-bar-group">
+              @if (view.legalActions.canSubmitQuestCard) {
+                <div class="quest-callout">
+                  <p>{{ 'AVALON.UI.CHOSEN_FOR_QUEST_TIP' | translate: { quest: view.currentQuest } }}</p>
+                  <button type="button" class="btn btn-emerald btn-lg" (click)="openQuestSubmitModal()">
+                    📜 {{ 'AVALON.UI.CAST_QUEST_CARD_BTN' | translate }}
+                  </button>
+                </div>
+              } @else if (view.proposedTeam.includes(view.viewerSeat) && view.legalActions.hasSubmittedQuestCard) {
+                <div class="voted-waiting-box">
+                  <span class="spinner-icon">⏳</span>
+                  <span>{{ 'AVALON.UI.QUEST_CARD_SUBMITTED_WAIT' | translate }}</span>
+                </div>
+              } @else {
+                <div class="voted-waiting-box">
+                  <span>{{ 'AVALON.UI.QUEST_UNDERWAY_WAIT' | translate: { quest: view.currentQuest } }}</span>
+                </div>
+              }
+            </div>
+          }
+
+          @if (view.phase === 'lady_of_lake' && view.legalActions.canUseLady) {
+            <div class="action-bar-group">
+              <p class="action-tip">{{ 'AVALON.UI.LADY_HOLDER_TIP' | translate }}</p>
+              <button type="button" class="btn btn-gold btn-lg" (click)="openLadyModal()">
+                🌊 {{ 'AVALON.TABLE.LADY_INVESTIGATE' | translate }}
+              </button>
+            </div>
+          }
+
+          @if (view.phase === 'assassination' && view.legalActions.canAssassinate) {
+            <div class="action-bar-group">
+              <p class="action-tip">{{ 'AVALON.UI.ASSASSIN_TURN_TIP' | translate }}</p>
+              <button type="button" class="btn btn-crimson btn-lg" (click)="openAssassinateModal()">
+                🗡️ {{ 'AVALON.TABLE.ASSASSINATE_BTN' | translate }}
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Right Tactical Sidebar: Quest Medallion Board, Hammer Track & Illuminated Privacy Shield -->
+      <aside class="avalon-right-sidebar">
+        <div class="quest-board-card">
+          <div class="quest-track-header">
+            <div class="quest-track-title">
+              <span class="pavilion-tag">🏰 {{ 'AVALON.NAME' | translate }}</span>
+              <h2>{{ 'AVALON.TABLE.QUEST_TITLE' | translate: { num: view.currentQuest, teamSize: view.legalActions.requiredTeamSize } }}</h2>
+            </div>
+
+            <div class="quest-slots-row">
+              @for (qNum of [1, 2, 3, 4, 5]; track qNum) {
+                <div
+                  class="quest-slot-pill"
+                  [class.status-success]="getQuestStatus(qNum) === 'success'"
+                  [class.status-fail]="getQuestStatus(qNum) === 'fail'"
+                  [class.status-current]="getQuestStatus(qNum) === 'current'"
+                >
+                  <div class="quest-slot-num">{{ 'AVALON.UI.QUEST_SHORT' | translate: { num: qNum } }}</div>
+                  <div class="quest-slot-req">{{ getQuestSize(qNum) }} ⚔️</div>
+                  @if (qNum === 4 && view.numPlayers >= 7) {
+                    <span class="two-fails-badge">{{ 'AVALON.UI.TWO_FAILS_SHORT' | translate }}</span>
+                  }
+                  <div class="quest-slot-result">
+                    @if (getQuestStatus(qNum) === 'success') {
+                      <span class="icon-win">🛡️ {{ 'AVALON.UI.STATUS_PASS' | translate }}</span>
+                    } @else if (getQuestStatus(qNum) === 'fail') {
+                      <span class="icon-fail">💀 {{ 'AVALON.UI.STATUS_FAIL' | translate }}</span>
+                    } @else if (getQuestStatus(qNum) === 'current') {
+                      <span class="icon-active">⏳ {{ 'AVALON.UI.STATUS_ACTIVE' | translate }}</span>
+                    } @else {
+                      <span class="icon-idle">⚪</span>
+                    }
+                  </div>
+                </div>
               }
             </div>
           </div>
 
-          @if (view.legalActions.canVote) {
-            <p class="action-tip">{{ 'AVALON.UI.CAST_OPEN_VOTE_TIP' | translate }}</p>
-            <div class="vote-action-buttons">
-              <button type="button" class="btn btn-gold btn-lg" (click)="castVote('approve')">
-                🛡️ {{ 'AVALON.TABLE.APPROVE' | translate }}
-              </button>
-              <button type="button" class="btn btn-crimson btn-lg" (click)="castVote('reject')">
-                🗡️ {{ 'AVALON.TABLE.REJECT' | translate }}
-              </button>
+          <!-- Vote Track / Hammer Tracker -->
+          <div class="vote-track-container" [class.hammer-active]="view.voteTrack === 4">
+            <div class="vote-track-label">
+              <span>{{ 'AVALON.TABLE.VOTE_TRACK' | translate: { count: view.voteTrack } }}</span>
+              @if (view.voteTrack === 4) {
+                <span class="hammer-badge-text">⚠️ {{ 'AVALON.TABLE.HAMMER_WARNING' | translate }}</span>
+              }
             </div>
-          } @else if (view.legalActions.hasVoted) {
-            <div class="voted-waiting-box">
-              <span class="spinner-icon">⏳</span>
-              <span>{{ 'AVALON.UI.VOTE_REGISTERED_WAIT' | translate }}</span>
-            </div>
-          }
-        </div>
-      }
 
-      @if (view.phase === 'quest_execution') {
-        <div class="action-bar-group">
-          @if (view.legalActions.canSubmitQuestCard) {
-            <div class="quest-callout">
-              <p>{{ 'AVALON.UI.CHOSEN_FOR_QUEST_TIP' | translate: { quest: view.currentQuest } }}</p>
-              <button type="button" class="btn btn-emerald btn-lg" (click)="openQuestSubmitModal()">
-                📜 {{ 'AVALON.UI.CAST_QUEST_CARD_BTN' | translate }}
-              </button>
+            <div class="vote-track-steps">
+              @for (step of [0, 1, 2, 3, 4]; track step) {
+                <div
+                  class="vote-step-slot"
+                  [class.is-filled]="view.voteTrack > step"
+                  [class.is-current]="view.voteTrack === step"
+                  [class.is-hammer]="step === 4"
+                >
+                  <span class="step-num">{{ step + 1 }}</span>
+                  @if (step === 4) {
+                    <span class="hammer-icon">🔨</span>
+                  }
+                </div>
+              }
             </div>
-          } @else if (view.proposedTeam.includes(view.viewerSeat) && view.legalActions.hasSubmittedQuestCard) {
-            <div class="voted-waiting-box">
-              <span class="spinner-icon">⏳</span>
-              <span>{{ 'AVALON.UI.QUEST_CARD_SUBMITTED_WAIT' | translate }}</span>
-            </div>
-          } @else {
-            <div class="voted-waiting-box">
-              <span>{{ 'AVALON.UI.QUEST_UNDERWAY_WAIT' | translate: { quest: view.currentQuest } }}</span>
-            </div>
-          }
+          </div>
         </div>
-      }
 
-      @if (view.phase === 'lady_of_lake' && view.legalActions.canUseLady) {
-        <div class="action-bar-group">
-          <p class="action-tip">{{ 'AVALON.UI.LADY_HOLDER_TIP' | translate }}</p>
-          <button type="button" class="btn btn-gold btn-lg" (click)="openLadyModal()">
-            🌊 {{ 'AVALON.TABLE.LADY_INVESTIGATE' | translate }}
-          </button>
-        </div>
-      }
+        <!-- Privacy Shield / Illuminated Tarot Role Vault -->
+        <div class="privacy-shield-card" [class.is-revealed]="session.privacyShieldRevealed()">
+          <div class="shield-header">
+            <div class="shield-header-left">
+              <span class="shield-badge">🛡️ {{ 'AVALON.TABLE.PRIVACY_SHIELD_PROMPT' | translate }}</span>
+              <p class="shield-subtext">{{ 'AVALON.UI.VERBAL_SUBTEXT' | translate }}</p>
+            </div>
 
-      @if (view.phase === 'assassination' && view.legalActions.canAssassinate) {
-        <div class="action-bar-group">
-          <p class="action-tip">{{ 'AVALON.UI.ASSASSIN_TURN_TIP' | translate }}</p>
-          <button type="button" class="btn btn-crimson btn-lg" (click)="openAssassinateModal()">
-            🗡️ {{ 'AVALON.TABLE.ASSASSINATE_BTN' | translate }}
-          </button>
+            <button
+              type="button"
+              class="btn btn-sm"
+              [class.btn-gold]="session.privacyShieldRevealed()"
+              (click)="session.togglePrivacyShield()"
+            >
+              👁️ {{ session.privacyShieldRevealed() ? ('AVALON.TABLE.SECRET_REVEALED' | translate) : ('AVALON.TABLE.SECRET_CONCEALED' | translate) }}
+            </button>
+          </div>
+
+          <div
+            class="shield-viewport"
+            (pointerdown)="session.setPrivacyShield(true)"
+            (pointerup)="session.setPrivacyShield(false)"
+            (pointerleave)="session.setPrivacyShield(false)"
+          >
+            @if (session.privacyShieldRevealed()) {
+              <div class="revealed-role-content">
+                <div class="role-badge-chip" [class.badge-good]="view.myLoyalty === 'good'" [class.badge-evil]="view.myLoyalty === 'evil'">
+                  <span class="loyalty-icon">{{ view.myLoyalty === 'good' ? '👑' : '🗡️' }}</span>
+                  <span class="role-title-text">{{ (myRoleMeta()?.nameKey ?? view.myRole ?? '') | translate }}</span>
+                  <span class="loyalty-tag">
+                    ({{ (view.myLoyalty === 'good' ? 'AVALON.UI.LOYAL_TO_ARTHUR' : 'AVALON.UI.MINION_OF_MORDRED') | translate }})
+                  </span>
+                </div>
+
+                <p class="role-desc-text">{{ myRoleMeta()?.descKey ?? '' | translate }}</p>
+
+                <div class="night-vision-summary">
+                  <h4 class="night-vision-title">{{ 'AVALON.UI.NIGHT_VISION_TITLE' | translate }}</h4>
+                  <div class="night-vision-chips">
+                    @for (pl of view.players; track pl.seat) {
+                      @if (pl.seat !== view.viewerSeat) {
+                        <div class="nv-chip" [ngClass]="getClueBadgeClass(view.nightVision.get(pl.seat))">
+                          <span class="nv-player-name">{{ pl.name }}:</span>
+                          <span class="nv-clue-label">{{ getClueBadgeText(view.nightVision.get(pl.seat)) }}</span>
+                        </div>
+                      }
+                    }
+                  </div>
+                </div>
+
+                @if (view.privateLadyResult; as ladyRes) {
+                  <div class="lady-private-box">
+                    <span class="lady-box-badge">🌊 {{ 'AVALON.UI.LADY_INTEL_BADGE' | translate }}</span>
+                    <p>
+                      <strong>{{ getPlayerName(ladyRes.targetSeat) }}</strong>:
+                      <strong [class.pos-delta]="ladyRes.loyalty === 'good'" [class.neg-delta]="ladyRes.loyalty === 'evil'">
+                        {{ ladyRes.loyalty === 'good' ? ('AVALON.TABLE.LADY_RESULT_GOOD' | translate) : ('AVALON.TABLE.LADY_RESULT_EVIL' | translate) }}
+                      </strong>
+                    </p>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="concealed-prompt">
+                <svg viewBox="0 0 48 48" class="wax-seal-svg" aria-hidden="true">
+                  <circle cx="24" cy="24" r="20" fill="#7f1d1d" stroke="#facc15" stroke-width="2" />
+                  <path d="M24 11 L34 16 V25 C34 32 29 37 24 39 C19 37 14 32 14 25 V16 Z" fill="#450a0a" stroke="#fde047" stroke-width="1.5" />
+                  <line x1="24" y1="15" x2="24" y2="34" stroke="#fde047" stroke-width="2.2" />
+                  <line x1="18" y1="21" x2="30" y2="21" stroke="#fde047" stroke-width="2.2" />
+                </svg>
+                <p class="prompt-instruction">{{ 'AVALON.TABLE.PRIVACY_SHIELD_PROMPT' | translate }}</p>
+                <span class="prompt-hint">{{ 'AVALON.UI.HOLD_TO_PEEK_HINT' | translate }}</span>
+              </div>
+            }
+          </div>
         </div>
-      }
+      </aside>
     </div>
 
     <!-- Public History & Vote Record -->

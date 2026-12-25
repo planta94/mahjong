@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ShellUiService } from '../../../../core/services/shell-ui.service';
 import { TranslatePipe } from '../../../../shared/pipes/translate.pipe';
+import { Pandemic3dBoardComponent } from '../pandemic-3d-board/pandemic-3d-board.component';
 import {
   CITY_ADJACENCY_MAP,
   PACIFIC_WRAPAROUND_ROUTES,
@@ -43,7 +44,7 @@ export interface RouteSegment {
 @Component({
   selector: 'app-pandemic-board',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, Pandemic3dBoardComponent],
   templateUrl: './pandemic-board.component.html',
   styleUrl: './pandemic-board.component.scss',
 })
@@ -77,6 +78,16 @@ export class PandemicBoardComponent implements OnInit {
   readonly mapPanX = signal<number>(0);
   readonly mapPanY = signal<number>(0);
   readonly isPanning = signal<boolean>(false);
+  readonly map3dMode = signal<boolean>(true);
+  readonly map3dReady = signal<boolean>(false);
+
+  toggleMap3dMode(): void {
+    this.map3dMode.set(!this.map3dMode());
+  }
+
+  onMap3dReady(ready: boolean): void {
+    this.map3dReady.set(ready);
+  }
 
   private readonly activePointers = new Map<number, { x: number; y: number }>();
   private lastPinchDistance: number | null = null;
@@ -155,6 +166,28 @@ export class PandemicBoardComponent implements OnInit {
     if (!v || seat < 0) return null;
     return v.players.find((p) => p.seat === seat) ?? null;
   });
+
+  readonly curedDiseasesCount = computed<number>(() => {
+    const v = this.view();
+    if (!v) return 0;
+    return this.diseaseColors.filter((c) => {
+      const st = v.cureStatus.get(c);
+      return st === 'cured' || st === 'eradicated';
+    }).length;
+  });
+
+  getIsoCubeColors(cityId: string): DiseaseColor[] {
+    const c = this.getCubesOnCity(cityId);
+    const out: DiseaseColor[] = [];
+    for (const col of this.diseaseColors) {
+      const count =
+        col === 'blue' ? c.blue : col === 'yellow' ? c.yellow : col === 'black' ? c.black : c.red;
+      for (let i = 0; i < count && out.length < 4; i++) {
+        out.push(col);
+      }
+    }
+    return out;
+  }
 
   readonly hotspots = computed(() => {
     const v = this.view();

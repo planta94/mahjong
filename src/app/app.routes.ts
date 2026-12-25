@@ -4,7 +4,6 @@ import { LobbyComponent } from './pages/lobby/lobby.component';
 import { TableComponent } from './pages/table/table.component';
 
 import { MonopolyLobbyComponent } from './games/monopoly/components/monopoly-lobby/monopoly-lobby.component';
-import { MonopolyBoardComponent } from './games/monopoly/components/monopoly-board/monopoly-board.component';
 import { AvalonLobbyComponent } from './games/avalon/components/avalon-lobby/avalon-lobby.component';
 import { PandemicLobbyComponent } from './games/pandemic/components/pandemic-lobby/pandemic-lobby.component';
 import { BalikKampungLobbyComponent } from './games/balik-kampung/components/balik-kampung-lobby/balik-kampung-lobby.component';
@@ -26,7 +25,13 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'lobby' },
       { path: 'lobby', component: MonopolyLobbyComponent },
-      { path: 'board', component: MonopolyBoardComponent },
+      {
+        path: 'board',
+        loadComponent: () =>
+          import('./games/monopoly/components/monopoly-board/monopoly-board.component').then(
+            (m) => m.MonopolyBoardComponent
+          ),
+      },
     ],
   },
   {

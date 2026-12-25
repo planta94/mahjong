@@ -1,14 +1,30 @@
 <div class="monopoly-screen">
   @if (session.currentView(); as view) {
     <div class="monopoly-layout">
-      <!-- Unified 11x11 Luxury Board (Visible on Desktop AND Mobile) -->
-      <div class="board-stage">
-        <div class="monopoly-grid">
+      <!-- Full Interactive 3D Three.js Board (with 2D Classic Fallback) -->
+      <div
+        class="board-stage"
+        [class.is-3d-webgl-active]="board3dTilt() && board3dReady()"
+      >
+        <div class="monopoly-board-frame">
+          @if (board3dTilt()) {
+            <div class="monopoly-3d-layer" [class.is-visible]="board3dReady()">
+              <app-monopoly-3d-board
+                [view]="view"
+                [spaces]="spaces"
+                [rolling]="isDiceRolling()"
+                (readyChange)="onBoard3dReady($event)"
+                (spaceClicked)="openDeed($event)"
+              />
+            </div>
+          }
+
+          <div class="monopoly-grid">
           <!-- 40 Perimeter Spaces -->
           @for (s of spaces; track s.index) {
             <div
               class="board-space"
-              [ngClass]="'type-' + s.type"
+              [ngClass]="['type-' + s.type, getSpaceEdgeClass(s.index)]"
               [class.is-corner]="s.type.startsWith('corner_')"
               [class.is-active-landing]="isActiveLanding(s.index)"
               [ngStyle]="getSpaceGridStyle(s.index)"
@@ -78,6 +94,14 @@
                     ⏱️ {{ 'MONOPOLY.WIN_ROUND_LIMIT' | translate }}
                   }
                 </span>
+                <button
+                  type="button"
+                  class="perspective-toggle-pill"
+                  [class.is-3d]="board3dTilt()"
+                  (click)="toggleBoard3dTilt()"
+                >
+                  {{ board3dTilt() ? '3D Board' : '2D Flat' }}
+                </button>
               </div>
 
               <!-- Free Parking Jackpot Vault (Saidina Rule) -->
@@ -89,7 +113,7 @@
 
             <!-- Dead-Center Stage: Active Player + Real 3D Dice + Roll Dice / Turn Actions -->
             <div class="hub-center-stage">
-              <div class="active-player-banner" [style.border-color]="activePlayer()?.color">
+              <div class="active-player-banner">
                 <span class="player-color-dot" [style.background-color]="activePlayer()?.color"></span>
                 <strong>{{ activePlayer()?.name }}</strong>
                 <span class="active-cash-tag">RM {{ activePlayer()?.cash }}</span>
@@ -182,6 +206,7 @@
             </div>
           </div>
         </div>
+        </div>
 
         <p class="board-mobile-hint">👆 {{ 'MONOPOLY.UI_TAP_BOARD_HINT' | translate }}</p>
       </div>
@@ -220,9 +245,12 @@
                       type="button"
                       class="deed-chip"
                       [class.is-mortgaged]="getPropertyState(deed.index)?.isMortgaged"
-                      [style.border-left-color]="deed.colorGroup ? getGroupColor(deed.colorGroup) : '#94a3b8'"
                       (click)="openDeed(deed.index)"
                     >
+                      <span
+                        class="deed-color-pip"
+                        [style.background-color]="deed.colorGroup ? getGroupColor(deed.colorGroup) : '#94a3b8'"
+                      ></span>
                       {{ deed.shortName ?? deed.name }}
                       @if (getPropertyState(deed.index); as prop) {
                         @if (prop.isMortgaged) {
@@ -291,9 +319,12 @@
                       type="button"
                       class="deed-chip"
                       [class.is-mortgaged]="getPropertyState(deed.index)?.isMortgaged"
-                      [style.border-left-color]="deed.colorGroup ? getGroupColor(deed.colorGroup) : '#94a3b8'"
                       (click)="openDeed(deed.index)"
                     >
+                      <span
+                        class="deed-color-pip"
+                        [style.background-color]="deed.colorGroup ? getGroupColor(deed.colorGroup) : '#94a3b8'"
+                      ></span>
                       {{ deed.shortName ?? deed.name }}
                       @if (getPropertyState(deed.index); as prop) {
                         @if (prop.isMortgaged) {
